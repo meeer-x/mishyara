@@ -1,0 +1,42 @@
+[
+  {
+    "id": "hanafi",
+    "name": "Hanafi",
+    "founder": "Abu Hanifa (d. 767 CE)",
+    "history": "The school is associated with Abu Hanifa's teaching circle in Kufa and was transmitted and developed by his students and later jurists. Its jurisprudence grew across many regions and generations rather than from one author's final code.",
+    "formation": "Students such as Abu Yusuf and Muhammad al-Shaybani preserved and organized the Kufa teaching tradition in books and instruction. Their work helped its methods travel and mature across communities; the school took shape through this continuing scholarship, not through a single founding decree.",
+    "methodology": "Hanafi jurists developed a systematic legal tradition engaging the Quran and Prophetic reports alongside juristic reasoning. Its methods were refined over time; no short list captures every period or scholar.",
+    "scholars": ["Abu Yusuf", "Muhammad al-Shaybani", "al-Sarakhsi", "al-Kasani"],
+    "works": ["Al-Mabsut — al-Sarakhsi", "Bada'i al-Sana'i — al-Kasani", "Al-Hidaya — al-Marghinani"]
+  },
+  {
+    "id": "maliki",
+    "name": "Maliki",
+    "founder": "Malik ibn Anas (d. 795 CE)",
+    "history": "The school is associated with Malik ibn Anas and the scholarly environment of Medina. His students and later jurists carried the tradition to North and West Africa and other regions.",
+    "formation": "Students transmitted Malik's teaching and the learning associated with Medina to other regions, where scholars taught, debated and developed the tradition. Its identity grew through those networks and later legal writing rather than a one-time institutional act.",
+    "methodology": "Maliki legal scholarship gives particular historical attention to the transmitted practice of Medina, alongside the Quran, Prophetic reports and juristic reasoning. The school's methods developed through a large body of scholarship.",
+    "scholars": ["Sahnun", "Ibn Abd al-Barr", "Qadi Iyad", "al-Qarafi"],
+    "works": ["Al-Mudawwanah — Sahnun", "Al-Muwatta' — Malik ibn Anas", "Bidayat al-Mujtahid — Ibn Rushd"]
+  },
+  {
+    "id": "shafii",
+    "name": "Shafi'i",
+    "founder": "Muhammad ibn Idris al-Shafi'i (d. 820 CE)",
+    "history": "The school is associated with al-Shafi'i's scholarship in the Hijaz, Iraq and Egypt. His students and later scholars preserved and developed the tradition in diverse regions.",
+    "formation": "Followers transmitted and discussed al-Shafi'i's writings and legal method through scholarly circles in different regions. Later jurists interpreted and systematized that inheritance, allowing the school to develop over generations rather than appearing as a finished institution during its founder's lifetime.",
+    "methodology": "Al-Shafi'i's writings are influential in the history of Islamic legal theory. Shafi'i jurists developed methods for engaging revealed texts and legal reasoning; later scholarship expanded and debated these methods.",
+    "scholars": ["Al-Muzani", "al-Nawawi", "al-Ghazali", "al-Rafi'i"],
+    "works": ["Al-Umm — al-Shafi'i", "Al-Risalah — al-Shafi'i", "Al-Majmu' — al-Nawawi"]
+  },
+  {
+    "id": "hanbali",
+    "name": "Hanbali",
+    "founder": "Ahmad ibn Hanbal (d. 855 CE)",
+    "history": "The school is associated with Ahmad ibn Hanbal's scholarship in Baghdad and was developed by students and later jurists. Its history includes a broad range of scholarly writing and legal interpretation.",
+    "formation": "Students and later jurists collected and organized reports and legal views associated with Ahmad ibn Hanbal, then taught and developed that scholarship. This gradual work preserved an identifiable tradition; it was not a school established all at once by a single act.",
+    "methodology": "Hanbali scholarship gives a significant place to transmitted reports while also developing juristic reasoning and legal principles. Its methodology is not reducible to a single slogan and has evolved across its scholarly tradition.",
+    "scholars": ["Abu Bakr al-Khallal", "Ibn Qudamah", "Ibn Taymiyyah", "al-Buhuti"],
+    "works": ["Al-Mughni — Ibn Qudamah", "Majmu' al-Fatawa — Ibn Taymiyyah", "Kashshaf al-Qina' — al-Buhuti"]
+  }
+]

@@ -1,0 +1,1684 @@
+{
+    "source":  "Sunnah.com",
+    "sourceUrl":  "https://sunnah.com/",
+    "note":  "Book titles and Arabic labels follow the linked Sunnah.com collection pages.",
+    "collections":  {
+                        "bukhari":  {
+                                        "1":  {
+                                                  "title":  "Revelation",
+                                                  "titleArabic":  "كتاب بدء الوحى",
+                                                  "sourceUrl":  "https://sunnah.com/bukhari/1"
+                                              },
+                                        "2":  {
+                                                  "title":  "Belief",
+                                                  "titleArabic":  "كتاب الإيمان",
+                                                  "sourceUrl":  "https://sunnah.com/bukhari/2"
+                                              },
+                                        "3":  {
+                                                  "title":  "Knowledge",
+                                                  "titleArabic":  "كتاب العلم",
+                                                  "sourceUrl":  "https://sunnah.com/bukhari/3"
+                                              },
+                                        "4":  {
+                                                  "title":  "Ablutions (Wudu\u0027)",
+                                                  "titleArabic":  "كتاب الوضوء",
+                                                  "sourceUrl":  "https://sunnah.com/bukhari/4"
+                                              },
+                                        "5":  {
+                                                  "title":  "Bathing (Ghusl)",
+                                                  "titleArabic":  "كتاب الغسل",
+                                                  "sourceUrl":  "https://sunnah.com/bukhari/5"
+                                              },
+                                        "6":  {
+                                                  "title":  "Menstrual Periods",
+                                                  "titleArabic":  "كتاب الحيض",
+                                                  "sourceUrl":  "https://sunnah.com/bukhari/6"
+                                              },
+                                        "7":  {
+                                                  "title":  "Rubbing hands and feet with dust (Tayammum)",
+                                                  "titleArabic":  "كتاب التيمم",
+                                                  "sourceUrl":  "https://sunnah.com/bukhari/7"
+                                              },
+                                        "8":  {
+                                                  "title":  "Prayers (Salat)",
+                                                  "titleArabic":  "كتاب الصلاة",
+                                                  "sourceUrl":  "https://sunnah.com/bukhari/8"
+                                              },
+                                        "9":  {
+                                                  "title":  "Times of the Prayers",
+                                                  "titleArabic":  "كتاب مواقيت الصلاة",
+                                                  "sourceUrl":  "https://sunnah.com/bukhari/9"
+                                              },
+                                        "10":  {
+                                                   "title":  "Call to Prayers (Adhaan)",
+                                                   "titleArabic":  "كتاب الأذان",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/10"
+                                               },
+                                        "11":  {
+                                                   "title":  "Friday Prayer",
+                                                   "titleArabic":  "كتاب الجمعة",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/11"
+                                               },
+                                        "12":  {
+                                                   "title":  "Fear Prayer",
+                                                   "titleArabic":  "كتاب صلاة الخوف",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/12"
+                                               },
+                                        "13":  {
+                                                   "title":  "The Two Festivals (Eids)",
+                                                   "titleArabic":  "كتاب العيدين",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/13"
+                                               },
+                                        "14":  {
+                                                   "title":  "Witr Prayer",
+                                                   "titleArabic":  "كتاب الوتر",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/14"
+                                               },
+                                        "15":  {
+                                                   "title":  "Invoking Allah for Rain (Istisqaa)",
+                                                   "titleArabic":  "كتاب الاستسقاء",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/15"
+                                               },
+                                        "16":  {
+                                                   "title":  "Eclipses",
+                                                   "titleArabic":  "كتاب الكسوف",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/16"
+                                               },
+                                        "17":  {
+                                                   "title":  "Prostration During Recital of Qur\u0027an",
+                                                   "titleArabic":  "كتاب سجود القرآن",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/17"
+                                               },
+                                        "18":  {
+                                                   "title":  "Shortening the Prayers (At-Taqseer)",
+                                                   "titleArabic":  "كتاب التقصير",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/18"
+                                               },
+                                        "19":  {
+                                                   "title":  "Prayer at Night (Tahajjud)",
+                                                   "titleArabic":  "كتاب التهجد",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/19"
+                                               },
+                                        "20":  {
+                                                   "title":  "Virtues of Prayer at Masjid Makkah and Madinah",
+                                                   "titleArabic":  "كتاب فضل الصلاة فى مسجد مكة والمدينة",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/20"
+                                               },
+                                        "21":  {
+                                                   "title":  "Actions while Praying",
+                                                   "titleArabic":  "كتاب العمل فى الصلاة",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/21"
+                                               },
+                                        "22":  {
+                                                   "title":  "Forgetfulness in Prayer",
+                                                   "titleArabic":  "كتاب السهو",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/22"
+                                               },
+                                        "23":  {
+                                                   "title":  "Funerals (Al-Janaa\u0027iz)",
+                                                   "titleArabic":  "كتاب الجنائز",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/23"
+                                               },
+                                        "24":  {
+                                                   "title":  "Obligatory Charity Tax (Zakat)",
+                                                   "titleArabic":  "كتاب الزكاة",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/24"
+                                               },
+                                        "25":  {
+                                                   "title":  "Hajj (Pilgrimage)",
+                                                   "titleArabic":  "كتاب الحج",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/25"
+                                               },
+                                        "26":  {
+                                                   "title":  "`Umrah (Minor pilgrimage)",
+                                                   "titleArabic":  "كتاب العمرة",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/26"
+                                               },
+                                        "27":  {
+                                                   "title":  "Pilgrims Prevented from Completing the Pilgrimage",
+                                                   "titleArabic":  "كتاب المحصر",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/27"
+                                               },
+                                        "28":  {
+                                                   "title":  "Penalty of Hunting while on Pilgrimage",
+                                                   "titleArabic":  "كتاب جزاء الصيد",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/28"
+                                               },
+                                        "29":  {
+                                                   "title":  "Virtues of Madinah",
+                                                   "titleArabic":  "كتاب فضائل المدينة",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/29"
+                                               },
+                                        "30":  {
+                                                   "title":  "Fasting",
+                                                   "titleArabic":  "كتاب الصوم",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/30"
+                                               },
+                                        "31":  {
+                                                   "title":  "Praying at Night in Ramadaan (Taraweeh)",
+                                                   "titleArabic":  "كتاب صلاة التراويح",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/31"
+                                               },
+                                        "32":  {
+                                                   "title":  "Virtues of the Night of Qadr",
+                                                   "titleArabic":  "كتاب فضل ليلة القدر",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/32"
+                                               },
+                                        "33":  {
+                                                   "title":  "Retiring to a Mosque for Remembrance of Allah (I\u0027tikaf)",
+                                                   "titleArabic":  "كتاب الاعتكاف",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/33"
+                                               },
+                                        "34":  {
+                                                   "title":  "Sales and Trade",
+                                                   "titleArabic":  "كتاب البيوع",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/34"
+                                               },
+                                        "35":  {
+                                                   "title":  "Sales in which a Price is paid for Goods to be Delivered Later (As-Salam)",
+                                                   "titleArabic":  "كتاب السلم",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/35"
+                                               },
+                                        "36":  {
+                                                   "title":  "Shuf\u0027a",
+                                                   "titleArabic":  "كتاب الشفعة",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/36"
+                                               },
+                                        "37":  {
+                                                   "title":  "Hiring",
+                                                   "titleArabic":  "كتاب الإجارة",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/37"
+                                               },
+                                        "38":  {
+                                                   "title":  "Transferance of a Debt from One Person to Another (Al-Hawaala)",
+                                                   "titleArabic":  "كتاب الحوالات",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/38"
+                                               },
+                                        "39":  {
+                                                   "title":  "Kafalah",
+                                                   "titleArabic":  "كتاب الكفالة",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/39"
+                                               },
+                                        "40":  {
+                                                   "title":  "Representation, Authorization, Business by Proxy",
+                                                   "titleArabic":  "كتاب الوكالة",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/40"
+                                               },
+                                        "41":  {
+                                                   "title":  "Agriculture",
+                                                   "titleArabic":  "كتاب المزارعة",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/41"
+                                               },
+                                        "42":  {
+                                                   "title":  "Distribution of Water",
+                                                   "titleArabic":  "كتاب المساقاة",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/42"
+                                               },
+                                        "43":  {
+                                                   "title":  "Loans, Payment of Loans, Freezing of Property, Bankruptcy",
+                                                   "titleArabic":  "كتاب فى الاستقراض",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/43"
+                                               },
+                                        "44":  {
+                                                   "title":  "Khusoomaat",
+                                                   "titleArabic":  "كتاب الخصومات",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/44"
+                                               },
+                                        "45":  {
+                                                   "title":  "Lost Things Picked up by Someone (Luqatah)",
+                                                   "titleArabic":  "كتاب فى اللقطة",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/45"
+                                               },
+                                        "46":  {
+                                                   "title":  "Oppressions",
+                                                   "titleArabic":  "كتاب المظالم",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/46"
+                                               },
+                                        "47":  {
+                                                   "title":  "Partnership",
+                                                   "titleArabic":  "كتاب الشركة",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/47"
+                                               },
+                                        "48":  {
+                                                   "title":  "Mortgaging",
+                                                   "titleArabic":  "كتاب الرهن",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/48"
+                                               },
+                                        "49":  {
+                                                   "title":  "Manumission of Slaves",
+                                                   "titleArabic":  "كتاب العتق",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/49"
+                                               },
+                                        "50":  {
+                                                   "title":  "Makaatib",
+                                                   "titleArabic":  "كتاب المكاتب",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/50"
+                                               },
+                                        "51":  {
+                                                   "title":  "Gifts",
+                                                   "titleArabic":  "كتاب الهبة وفضلها والتحريض عليها",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/51"
+                                               },
+                                        "52":  {
+                                                   "title":  "Witnesses",
+                                                   "titleArabic":  "كتاب الشهادات",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/52"
+                                               },
+                                        "53":  {
+                                                   "title":  "Peacemaking",
+                                                   "titleArabic":  "كتاب الصلح",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/53"
+                                               },
+                                        "54":  {
+                                                   "title":  "Conditions",
+                                                   "titleArabic":  "كتاب الشروط",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/54"
+                                               },
+                                        "55":  {
+                                                   "title":  "Wills and Testaments (Wasaayaa)",
+                                                   "titleArabic":  "كتاب الوصايا",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/55"
+                                               },
+                                        "56":  {
+                                                   "title":  "Fighting for the Cause of Allah (Jihaad)",
+                                                   "titleArabic":  "كتاب الجهاد والسير",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/56"
+                                               },
+                                        "57":  {
+                                                   "title":  "One-fifth of Booty to the Cause of Allah (Khumus)",
+                                                   "titleArabic":  "كتاب فرض الخمس",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/57"
+                                               },
+                                        "58":  {
+                                                   "title":  "Jizyah and Mawaada\u0027ah",
+                                                   "titleArabic":  "كتاب الجزية والموادعة",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/58"
+                                               },
+                                        "59":  {
+                                                   "title":  "Beginning of Creation",
+                                                   "titleArabic":  "كتاب بدء الخلق",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/59"
+                                               },
+                                        "60":  {
+                                                   "title":  "Prophets",
+                                                   "titleArabic":  "كتاب أحاديث الأنبياء",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/60"
+                                               },
+                                        "61":  {
+                                                   "title":  "Virtues and Merits of the Prophet (pbuh) and his Companions",
+                                                   "titleArabic":  "كتاب المناقب",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/61"
+                                               },
+                                        "62":  {
+                                                   "title":  "Companions of the Prophet",
+                                                   "titleArabic":  "كتاب فضائل أصحاب النبى صلى الله عليه وسلم",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/62"
+                                               },
+                                        "63":  {
+                                                   "title":  "Merits of the Helpers in Madinah (Ansaar)",
+                                                   "titleArabic":  "كتاب مناقب الأنصار",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/63"
+                                               },
+                                        "64":  {
+                                                   "title":  "Military Expeditions led by the Prophet (pbuh) (Al-Maghaazi)",
+                                                   "titleArabic":  "كتاب المغازى",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/64"
+                                               },
+                                        "65":  {
+                                                   "title":  "Prophetic Commentary on the Qur\u0027an (Tafseer of the Prophet (pbuh))",
+                                                   "titleArabic":  "كتاب التفسير",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/65"
+                                               },
+                                        "66":  {
+                                                   "title":  "Virtues of the Qur\u0027an",
+                                                   "titleArabic":  "كتاب فضائل القرآن",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/66"
+                                               },
+                                        "67":  {
+                                                   "title":  "Wedlock, Marriage (Nikaah)",
+                                                   "titleArabic":  "كتاب النكاح",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/67"
+                                               },
+                                        "68":  {
+                                                   "title":  "Divorce",
+                                                   "titleArabic":  "كتاب الطلاق",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/68"
+                                               },
+                                        "69":  {
+                                                   "title":  "Supporting the Family",
+                                                   "titleArabic":  "كتاب النفقات",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/69"
+                                               },
+                                        "70":  {
+                                                   "title":  "Food, Meals",
+                                                   "titleArabic":  "كتاب الأطعمة",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/70"
+                                               },
+                                        "71":  {
+                                                   "title":  "Sacrifice on Occasion of Birth (`Aqiqa)",
+                                                   "titleArabic":  "كتاب العقيقة",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/71"
+                                               },
+                                        "72":  {
+                                                   "title":  "Hunting, Slaughtering",
+                                                   "titleArabic":  "كتاب الذبائح والصيد",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/72"
+                                               },
+                                        "73":  {
+                                                   "title":  "Al-Adha Festival Sacrifice (Adaahi)",
+                                                   "titleArabic":  "كتاب الأضاحي",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/73"
+                                               },
+                                        "74":  {
+                                                   "title":  "Drinks",
+                                                   "titleArabic":  "كتاب الأشربة",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/74"
+                                               },
+                                        "75":  {
+                                                   "title":  "Patients",
+                                                   "titleArabic":  "كتاب المرضى",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/75"
+                                               },
+                                        "76":  {
+                                                   "title":  "Medicine",
+                                                   "titleArabic":  "كتاب الطب",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/76"
+                                               },
+                                        "77":  {
+                                                   "title":  "Dress",
+                                                   "titleArabic":  "كتاب اللباس",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/77"
+                                               },
+                                        "78":  {
+                                                   "title":  "Good Manners and Form (Al-Adab)",
+                                                   "titleArabic":  "كتاب الأدب",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/78"
+                                               },
+                                        "79":  {
+                                                   "title":  "Asking Permission",
+                                                   "titleArabic":  "كتاب الاستئذان",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/79"
+                                               },
+                                        "80":  {
+                                                   "title":  "Invocations",
+                                                   "titleArabic":  "كتاب الدعوات",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/80"
+                                               },
+                                        "81":  {
+                                                   "title":  "To make the Heart Tender (Ar-Riqaq)",
+                                                   "titleArabic":  "كتاب الرقاق",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/81"
+                                               },
+                                        "82":  {
+                                                   "title":  "Divine Will (Al-Qadar)",
+                                                   "titleArabic":  "كتاب القدر",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/82"
+                                               },
+                                        "83":  {
+                                                   "title":  "Oaths and Vows",
+                                                   "titleArabic":  "كتاب الأيمان والنذور",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/83"
+                                               },
+                                        "84":  {
+                                                   "title":  "Expiation for Unfulfilled Oaths",
+                                                   "titleArabic":  "كتاب كفارات الأيمان",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/84"
+                                               },
+                                        "85":  {
+                                                   "title":  "Laws of Inheritance (Al-Faraa\u0027id)",
+                                                   "titleArabic":  "كتاب الفرائض",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/85"
+                                               },
+                                        "86":  {
+                                                   "title":  "Limits and Punishments set by Allah (Hudood)",
+                                                   "titleArabic":  "كتاب الحدود",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/86"
+                                               },
+                                        "87":  {
+                                                   "title":  "Blood Money (Ad-Diyat)",
+                                                   "titleArabic":  "كتاب الديات",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/87"
+                                               },
+                                        "88":  {
+                                                   "title":  "Apostates",
+                                                   "titleArabic":  "كتاب استتابة المرتدين والمعاندين وقتالهم",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/88"
+                                               },
+                                        "89":  {
+                                                   "title":  "(Statements made under) Coercion",
+                                                   "titleArabic":  "كتاب الإكراه",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/89"
+                                               },
+                                        "90":  {
+                                                   "title":  "Tricks",
+                                                   "titleArabic":  "كتاب الحيل",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/90"
+                                               },
+                                        "91":  {
+                                                   "title":  "Interpretation of Dreams",
+                                                   "titleArabic":  "كتاب التعبير",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/91"
+                                               },
+                                        "92":  {
+                                                   "title":  "Afflictions and the End of the World",
+                                                   "titleArabic":  "كتاب الفتن",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/92"
+                                               },
+                                        "93":  {
+                                                   "title":  "Judgments (Ahkaam)",
+                                                   "titleArabic":  "كتاب الأحكام",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/93"
+                                               },
+                                        "94":  {
+                                                   "title":  "Wishes",
+                                                   "titleArabic":  "كتاب التمنى",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/94"
+                                               },
+                                        "95":  {
+                                                   "title":  "Accepting Information Given by a Truthful Person",
+                                                   "titleArabic":  "كتاب أخبار الآحاد",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/95"
+                                               },
+                                        "96":  {
+                                                   "title":  "Holding Fast to the Qur\u0027an and Sunnah",
+                                                   "titleArabic":  "كتاب الاعتصام بالكتاب والسنة",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/96"
+                                               },
+                                        "97":  {
+                                                   "title":  "Oneness, Uniqueness of Allah (Tawheed)",
+                                                   "titleArabic":  "كتاب التوحيد",
+                                                   "sourceUrl":  "https://sunnah.com/bukhari/97"
+                                               }
+                                    },
+                        "muslim":  {
+                                       "1":  {
+                                                 "title":  "The Book of Faith",
+                                                 "titleArabic":  "كتاب الإيمان",
+                                                 "sourceUrl":  "https://sunnah.com/muslim/1"
+                                             },
+                                       "2":  {
+                                                 "title":  "The Book of Purification",
+                                                 "titleArabic":  "كتاب الطهارة",
+                                                 "sourceUrl":  "https://sunnah.com/muslim/2"
+                                             },
+                                       "3":  {
+                                                 "title":  "The Book of Menstruation",
+                                                 "titleArabic":  "كتاب الحيض",
+                                                 "sourceUrl":  "https://sunnah.com/muslim/3"
+                                             },
+                                       "4":  {
+                                                 "title":  "The Book of Prayers",
+                                                 "titleArabic":  "كتاب الصلاة",
+                                                 "sourceUrl":  "https://sunnah.com/muslim/4"
+                                             },
+                                       "5":  {
+                                                 "title":  "The Book of Mosques and Places of Prayer",
+                                                 "titleArabic":  "كتاب الْمَسَاجِدِ وَمَوَاضِعِ الصَّلاَةِ",
+                                                 "sourceUrl":  "https://sunnah.com/muslim/5"
+                                             },
+                                       "6":  {
+                                                 "title":  "The Book of Prayer - Travellers",
+                                                 "titleArabic":  "كتاب صلاة المسافرين وقصرها",
+                                                 "sourceUrl":  "https://sunnah.com/muslim/6"
+                                             },
+                                       "7":  {
+                                                 "title":  "The Book of Prayer - Friday",
+                                                 "titleArabic":  "كتاب الجمعة",
+                                                 "sourceUrl":  "https://sunnah.com/muslim/7"
+                                             },
+                                       "8":  {
+                                                 "title":  "The Book of Prayer - Two Eids",
+                                                 "titleArabic":  "كتاب صلاة العيدين",
+                                                 "sourceUrl":  "https://sunnah.com/muslim/8"
+                                             },
+                                       "9":  {
+                                                 "title":  "The Book of Prayer - Rain",
+                                                 "titleArabic":  "كتاب صلاة الاستسقاء‏",
+                                                 "sourceUrl":  "https://sunnah.com/muslim/9"
+                                             },
+                                       "10":  {
+                                                  "title":  "The Book of Prayer - Eclipses",
+                                                  "titleArabic":  "كتاب الكسوف",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/10"
+                                              },
+                                       "11":  {
+                                                  "title":  "The Book of Prayer - Funerals",
+                                                  "titleArabic":  "كتاب الجنائز",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/11"
+                                              },
+                                       "12":  {
+                                                  "title":  "The Book of Zakat",
+                                                  "titleArabic":  "كتاب الزكاة",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/12"
+                                              },
+                                       "13":  {
+                                                  "title":  "The Book of Fasting",
+                                                  "titleArabic":  "كتاب الصيام",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/13"
+                                              },
+                                       "14":  {
+                                                  "title":  "The Book of I\u0027tikaf",
+                                                  "titleArabic":  "كتاب الاعتكاف",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/14"
+                                              },
+                                       "15":  {
+                                                  "title":  "The Book of Pilgrimage",
+                                                  "titleArabic":  "كتاب الحج",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/15"
+                                              },
+                                       "16":  {
+                                                  "title":  "The Book of Marriage",
+                                                  "titleArabic":  "كتاب النكاح",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/16"
+                                              },
+                                       "17":  {
+                                                  "title":  "The Book of Suckling",
+                                                  "titleArabic":  "كتاب الرضاع",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/17"
+                                              },
+                                       "18":  {
+                                                  "title":  "The Book of Divorce",
+                                                  "titleArabic":  "كتاب الطلاق",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/18"
+                                              },
+                                       "19":  {
+                                                  "title":  "The Book of Invoking Curses",
+                                                  "titleArabic":  "كتاب اللعان",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/19"
+                                              },
+                                       "20":  {
+                                                  "title":  "The Book of Emancipating Slaves",
+                                                  "titleArabic":  "كتاب العتق",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/20"
+                                              },
+                                       "21":  {
+                                                  "title":  "The Book of Transactions",
+                                                  "titleArabic":  "كتاب البيوع",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/21"
+                                              },
+                                       "22":  {
+                                                  "title":  "The Book of Musaqah",
+                                                  "titleArabic":  "كتاب المساقاة",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/22"
+                                              },
+                                       "23":  {
+                                                  "title":  "The Book of the Rules of Inheritance",
+                                                  "titleArabic":  "كتاب الفرائض",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/23"
+                                              },
+                                       "24":  {
+                                                  "title":  "The Book of Gifts",
+                                                  "titleArabic":  "كتاب الهبات",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/24"
+                                              },
+                                       "25":  {
+                                                  "title":  "The Book of Wills",
+                                                  "titleArabic":  "كتاب الوصية",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/25"
+                                              },
+                                       "26":  {
+                                                  "title":  "The Book of Vows",
+                                                  "titleArabic":  "كتاب النذر",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/26"
+                                              },
+                                       "27":  {
+                                                  "title":  "The Book of Oaths",
+                                                  "titleArabic":  "كتاب الأيمان",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/27"
+                                              },
+                                       "28":  {
+                                                  "title":  "The Book of Oaths, Muharibin, Qasas (Retaliation), and Diyat (Blood Money)",
+                                                  "titleArabic":  "كتاب القسامة والمحاربين والقصاص والديات",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/28"
+                                              },
+                                       "29":  {
+                                                  "title":  "The Book of Legal Punishments",
+                                                  "titleArabic":  "كتاب الحدود",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/29"
+                                              },
+                                       "30":  {
+                                                  "title":  "The Book of Judicial Decisions",
+                                                  "titleArabic":  "كتاب الأقضية",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/30"
+                                              },
+                                       "31":  {
+                                                  "title":  "The Book of Lost Property",
+                                                  "titleArabic":  "كتاب اللقطة",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/31"
+                                              },
+                                       "32":  {
+                                                  "title":  "The Book of Jihad and Expeditions",
+                                                  "titleArabic":  "كتاب الجهاد والسير",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/32"
+                                              },
+                                       "33":  {
+                                                  "title":  "The Book on Government",
+                                                  "titleArabic":  "كتاب الإمارة",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/33"
+                                              },
+                                       "34":  {
+                                                  "title":  "The Book of Hunting, Slaughter, and what may be Eaten",
+                                                  "titleArabic":  "كتاب الصيد والذبائح وما يؤكل من الحيوان",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/34"
+                                              },
+                                       "35":  {
+                                                  "title":  "The Book of Sacrifices",
+                                                  "titleArabic":  "كتاب الأضاحى",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/35"
+                                              },
+                                       "36":  {
+                                                  "title":  "The Book of Drinks",
+                                                  "titleArabic":  "كتاب الأشربة",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/36"
+                                              },
+                                       "37":  {
+                                                  "title":  "The Book of Clothes and Adornment",
+                                                  "titleArabic":  "كتاب اللباس والزينة",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/37"
+                                              },
+                                       "38":  {
+                                                  "title":  "The Book of Manners and Etiquette",
+                                                  "titleArabic":  "كتاب الآداب",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/38"
+                                              },
+                                       "39":  {
+                                                  "title":  "The Book of Greetings",
+                                                  "titleArabic":  "كتاب السلام",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/39"
+                                              },
+                                       "40":  {
+                                                  "title":  "The Book Concerning the Use of Correct Words",
+                                                  "titleArabic":  "كتاب الألفاظ من الأدب وغيرها",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/40"
+                                              },
+                                       "41":  {
+                                                  "title":  "The Book of Poetry",
+                                                  "titleArabic":  "كتاب الشعر",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/41"
+                                              },
+                                       "42":  {
+                                                  "title":  "The Book of Dreams",
+                                                  "titleArabic":  "كتاب الرؤيا",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/42"
+                                              },
+                                       "43":  {
+                                                  "title":  "The Book of Virtues",
+                                                  "titleArabic":  "كتاب الفضائل",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/43"
+                                              },
+                                       "44":  {
+                                                  "title":  "The Book of the Merits of the Companions",
+                                                  "titleArabic":  "كتاب فضائل الصحابة رضى الله تعالى عنهم",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/44"
+                                              },
+                                       "45":  {
+                                                  "title":  "The Book of Virtue, Enjoining Good Manners, and Joining of the Ties of Kinship",
+                                                  "titleArabic":  "كتاب البر والصلة والآداب",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/45"
+                                              },
+                                       "46":  {
+                                                  "title":  "The Book of Destiny",
+                                                  "titleArabic":  "كتاب القدر",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/46"
+                                              },
+                                       "47":  {
+                                                  "title":  "The Book of Knowledge",
+                                                  "titleArabic":  "كتاب العلم",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/47"
+                                              },
+                                       "48":  {
+                                                  "title":  "The Book Pertaining to the Remembrance of Allah, Supplication, Repentance and Seeking Forgiveness",
+                                                  "titleArabic":  "كتاب الذكر والدعاء والتوبة والاستغفار",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/48"
+                                              },
+                                       "49":  {
+                                                  "title":  "The Book of Heart-Melting Traditions",
+                                                  "titleArabic":  "كتاب الرقاق",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/49"
+                                              },
+                                       "50":  {
+                                                  "title":  "The Book of Repentance",
+                                                  "titleArabic":  "كتاب التوبة",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/50"
+                                              },
+                                       "51":  {
+                                                  "title":  "Characteristics of The Hypocrites And Rulings Concerning Them",
+                                                  "titleArabic":  "كتاب صفات المنافقين وأحكامهم",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/51"
+                                              },
+                                       "52":  {
+                                                  "title":  "Characteristics of the Day of Judgment, Paradise, and Hell",
+                                                  "titleArabic":  "كتاب صفة القيامة والجنة والنار",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/52"
+                                              },
+                                       "53":  {
+                                                  "title":  "The Book of Paradise, its Description, its Bounties and its Inhabitants",
+                                                  "titleArabic":  "كتاب الجنة وصفة نعيمها وأهلها",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/53"
+                                              },
+                                       "54":  {
+                                                  "title":  "The Book of Tribulations and Portents of the Last Hour",
+                                                  "titleArabic":  "كتاب الفتن وأشراط الساعة",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/54"
+                                              },
+                                       "55":  {
+                                                  "title":  "The Book of Zuhd and Softening of Hearts",
+                                                  "titleArabic":  "كتاب الزهد والرقائق",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/55"
+                                              },
+                                       "56":  {
+                                                  "title":  "The Book of Commentary on the Qur\u0027an",
+                                                  "titleArabic":  "كتاب التفسير",
+                                                  "sourceUrl":  "https://sunnah.com/muslim/56"
+                                              }
+                                   },
+                        "abudawud":  {
+                                         "1":  {
+                                                   "title":  "Purification (Kitab Al-Taharah)",
+                                                   "titleArabic":  "كتاب الطهارة",
+                                                   "sourceUrl":  "https://sunnah.com/abudawud/1"
+                                               },
+                                         "2":  {
+                                                   "title":  "Prayer (Kitab Al-Salat)",
+                                                   "titleArabic":  "كتاب الصلاة",
+                                                   "sourceUrl":  "https://sunnah.com/abudawud/2"
+                                               },
+                                         "3":  {
+                                                   "title":  "The Book Of The Prayer For Rain (Kitab al-Istisqa\u0027)",
+                                                   "titleArabic":  "كتاب الاستسقاء",
+                                                   "sourceUrl":  "https://sunnah.com/abudawud/3"
+                                               },
+                                         "4":  {
+                                                   "title":  "Prayer (Kitab Al-Salat): Detailed Rules of Law about the Prayer during Journey",
+                                                   "titleArabic":  "كتاب صلاة السفر",
+                                                   "sourceUrl":  "https://sunnah.com/abudawud/4"
+                                               },
+                                         "5":  {
+                                                   "title":  "Prayer (Kitab Al-Salat): Voluntary Prayers",
+                                                   "titleArabic":  "كتاب التطوع",
+                                                   "sourceUrl":  "https://sunnah.com/abudawud/5"
+                                               },
+                                         "6":  {
+                                                   "title":  "Prayer (Kitab Al-Salat): Detailed Injunctions about Ramadan",
+                                                   "titleArabic":  "كتاب شهر رمضان",
+                                                   "sourceUrl":  "https://sunnah.com/abudawud/6"
+                                               },
+                                         "7":  {
+                                                   "title":  "Prayer (Kitab Al-Salat): Prostration while reciting the Qur\u0027an",
+                                                   "titleArabic":  "كتاب سجود القرآن",
+                                                   "sourceUrl":  "https://sunnah.com/abudawud/7"
+                                               },
+                                         "8":  {
+                                                   "title":  "Prayer (Kitab Al-Salat): Detailed Injunctions about Witr",
+                                                   "titleArabic":  "كتاب الوتر",
+                                                   "sourceUrl":  "https://sunnah.com/abudawud/8"
+                                               },
+                                         "9":  {
+                                                   "title":  "Zakat (Kitab Al-Zakat)",
+                                                   "titleArabic":  "كتاب الزكاة",
+                                                   "sourceUrl":  "https://sunnah.com/abudawud/9"
+                                               },
+                                         "10":  {
+                                                    "title":  "The Book of Lost and Found Items",
+                                                    "titleArabic":  "كتاب اللقطة",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/10"
+                                                },
+                                         "11":  {
+                                                    "title":  "The Rites of Hajj (Kitab Al-Manasik Wa\u0027l-Hajj)",
+                                                    "titleArabic":  "كتاب المناسك",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/11"
+                                                },
+                                         "12":  {
+                                                    "title":  "Marriage (Kitab Al-Nikah)",
+                                                    "titleArabic":  "كتاب النكاح",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/12"
+                                                },
+                                         "13":  {
+                                                    "title":  "Divorce (Kitab Al-Talaq)",
+                                                    "titleArabic":  "كتاب الطلاق",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/13"
+                                                },
+                                         "14":  {
+                                                    "title":  "Fasting (Kitab Al-Siyam)",
+                                                    "titleArabic":  "كتاب الصوم",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/14"
+                                                },
+                                         "15":  {
+                                                    "title":  "Jihad (Kitab Al-Jihad)",
+                                                    "titleArabic":  "كتاب الجهاد",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/15"
+                                                },
+                                         "16":  {
+                                                    "title":  "Sacrifice (Kitab Al-Dahaya)",
+                                                    "titleArabic":  "كتاب الضحايا",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/16"
+                                                },
+                                         "17":  {
+                                                    "title":  "Game (Kitab Al-Said)",
+                                                    "titleArabic":  "كتاب الصيد",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/17"
+                                                },
+                                         "18":  {
+                                                    "title":  "Wills (Kitab Al-Wasaya)",
+                                                    "titleArabic":  "كتاب الوصايا",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/18"
+                                                },
+                                         "19":  {
+                                                    "title":  "Shares of Inheritance (Kitab Al-Fara\u0027id)",
+                                                    "titleArabic":  "كتاب الفرائض",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/19"
+                                                },
+                                         "20":  {
+                                                    "title":  "Tribute, Spoils, and Rulership (Kitab Al-Kharaj, Wal-Fai\u0027 Wal-Imarah)",
+                                                    "titleArabic":  "كتاب الخراج والإمارة والفىء",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/20"
+                                                },
+                                         "21":  {
+                                                    "title":  "Funerals (Kitab Al-Jana\u0027iz)",
+                                                    "titleArabic":  "كتاب الجنائز",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/21"
+                                                },
+                                         "22":  {
+                                                    "title":  "Oaths and Vows (Kitab Al-Aiman Wa Al-Nudhur)",
+                                                    "titleArabic":  "كتاب الأيمان والنذور",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/22"
+                                                },
+                                         "23":  {
+                                                    "title":  "Commercial Transactions (Kitab Al-Buyu)",
+                                                    "titleArabic":  "كتاب البيوع",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/23"
+                                                },
+                                         "24":  {
+                                                    "title":  "Wages (Kitab Al-Ijarah)",
+                                                    "titleArabic":  "كتاب الإجارة",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/24"
+                                                },
+                                         "25":  {
+                                                    "title":  "The Office of the Judge (Kitab Al-Aqdiyah)",
+                                                    "titleArabic":  "كتاب الأقضية",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/25"
+                                                },
+                                         "26":  {
+                                                    "title":  "Knowledge (Kitab Al-Ilm)",
+                                                    "titleArabic":  "كتاب العلم",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/26"
+                                                },
+                                         "27":  {
+                                                    "title":  "Drinks (Kitab Al-Ashribah)",
+                                                    "titleArabic":  "كتاب الأشربة",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/27"
+                                                },
+                                         "28":  {
+                                                    "title":  "Foods (Kitab Al-At\u0027imah)",
+                                                    "titleArabic":  "كتاب الأطعمة",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/28"
+                                                },
+                                         "29":  {
+                                                    "title":  "Medicine (Kitab Al-Tibb)",
+                                                    "titleArabic":  "كتاب الطب",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/29"
+                                                },
+                                         "30":  {
+                                                    "title":  "Divination and Omens (Kitab Al-Kahanah Wa Al-Tatayyur)",
+                                                    "titleArabic":  "كتاب الكهانة و التطير",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/30"
+                                                },
+                                         "31":  {
+                                                    "title":  "The Book of Manumission of Slaves",
+                                                    "titleArabic":  "كتاب العتق",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/31"
+                                                },
+                                         "32":  {
+                                                    "title":  "Dialects and Readings of the Qur\u0027an (Kitab Al-Huruf Wa Al-Qira\u0027at)",
+                                                    "titleArabic":  "كتاب الحروف والقراءات",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/32"
+                                                },
+                                         "33":  {
+                                                    "title":  "Hot Baths (Kitab Al-Hammam)",
+                                                    "titleArabic":  "كتاب الحمَّام",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/33"
+                                                },
+                                         "34":  {
+                                                    "title":  "Clothing (Kitab Al-Libas)",
+                                                    "titleArabic":  "كتاب اللباس",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/34"
+                                                },
+                                         "35":  {
+                                                    "title":  "Combing the Hair (Kitab Al-Tarajjul)",
+                                                    "titleArabic":  "كتاب الترجل",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/35"
+                                                },
+                                         "36":  {
+                                                    "title":  "Signet-Rings (Kitab Al-Khatam)",
+                                                    "titleArabic":  "كتاب الخاتم",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/36"
+                                                },
+                                         "37":  {
+                                                    "title":  "Trials and Fierce Battles (Kitab Al-Fitan Wa Al-Malahim)",
+                                                    "titleArabic":  "كتاب الفتن والملاحم",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/37"
+                                                },
+                                         "38":  {
+                                                    "title":  "The Promised Deliverer (Kitab Al-Mahdi)",
+                                                    "titleArabic":  "كتاب المهدى",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/38"
+                                                },
+                                         "39":  {
+                                                    "title":  "Battles (Kitab Al-Malahim)",
+                                                    "titleArabic":  "كتاب الملاحم",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/39"
+                                                },
+                                         "40":  {
+                                                    "title":  "Prescribed Punishments (Kitab Al-Hudud)",
+                                                    "titleArabic":  "كتاب الحدود",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/40"
+                                                },
+                                         "41":  {
+                                                    "title":  "Types of Blood-Wit (Kitab Al-Diyat)",
+                                                    "titleArabic":  "كتاب الديات",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/41"
+                                                },
+                                         "42":  {
+                                                    "title":  "Model Behavior of the Prophet (Kitab Al-Sunnah)",
+                                                    "titleArabic":  "كتاب السنة",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/42"
+                                                },
+                                         "43":  {
+                                                    "title":  "General Behavior (Kitab Al-Adab)",
+                                                    "titleArabic":  "كتاب الأدب",
+                                                    "sourceUrl":  "https://sunnah.com/abudawud/43"
+                                                }
+                                     },
+                        "tirmidhi":  {
+                                         "1":  {
+                                                   "title":  "The Book on Purification",
+                                                   "titleArabic":  "كتاب الطهارة عن رسول الله صلى الله عليه وسلم",
+                                                   "sourceUrl":  "https://sunnah.com/tirmidhi/1"
+                                               },
+                                         "2":  {
+                                                   "title":  "The Book on Salat (Prayer)",
+                                                   "titleArabic":  "كتاب الصلاة",
+                                                   "sourceUrl":  "https://sunnah.com/tirmidhi/2"
+                                               },
+                                         "3":  {
+                                                   "title":  "The Book on Al-Witr",
+                                                   "titleArabic":  "أَبْوَابُ الْوِتْرِ",
+                                                   "sourceUrl":  "https://sunnah.com/tirmidhi/3"
+                                               },
+                                         "4":  {
+                                                   "title":  "The Book on the Day of Friday",
+                                                   "titleArabic":  "كِتَاب الْجُمُعَةِ عَنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
+                                                   "sourceUrl":  "https://sunnah.com/tirmidhi/4"
+                                               },
+                                         "5":  {
+                                                   "title":  "The Book on the Two Eids",
+                                                   "titleArabic":  "أَبْوَابُ الْعِيدَيْنِ عَنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
+                                                   "sourceUrl":  "https://sunnah.com/tirmidhi/5"
+                                               },
+                                         "6":  {
+                                                   "title":  "The Book on Traveling",
+                                                   "titleArabic":  "أَبْوَابُ السَّفَرِ",
+                                                   "sourceUrl":  "https://sunnah.com/tirmidhi/6"
+                                               },
+                                         "7":  {
+                                                   "title":  "The Book on Zakat",
+                                                   "titleArabic":  "كتاب الزكاة عن رسول الله صلى الله عليه وسلم",
+                                                   "sourceUrl":  "https://sunnah.com/tirmidhi/7"
+                                               },
+                                         "8":  {
+                                                   "title":  "The Book on Fasting",
+                                                   "titleArabic":  "كتاب الصوم عن رسول الله صلى الله عليه وسلم",
+                                                   "sourceUrl":  "https://sunnah.com/tirmidhi/8"
+                                               },
+                                         "9":  {
+                                                   "title":  "The Book on Hajj",
+                                                   "titleArabic":  "كتاب الحج عن رسول الله صلى الله عليه وسلم",
+                                                   "sourceUrl":  "https://sunnah.com/tirmidhi/9"
+                                               },
+                                         "10":  {
+                                                    "title":  "The Book on Jana\u0027\u0027iz (Funerals)",
+                                                    "titleArabic":  "كتاب الجنائز عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/10"
+                                                },
+                                         "11":  {
+                                                    "title":  "The Book on Marriage",
+                                                    "titleArabic":  "كتاب النكاح عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/11"
+                                                },
+                                         "12":  {
+                                                    "title":  "The Book on Suckling",
+                                                    "titleArabic":  "كتاب الرضاع",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/12"
+                                                },
+                                         "13":  {
+                                                    "title":  "The Book on Divorce and Li\u0027an",
+                                                    "titleArabic":  "كتاب الطلاق واللعان عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/13"
+                                                },
+                                         "14":  {
+                                                    "title":  "The Book on Business",
+                                                    "titleArabic":  "كتاب البيوع عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/14"
+                                                },
+                                         "15":  {
+                                                    "title":  "The Chapters On Judgements From The Messenger of Allah",
+                                                    "titleArabic":  "كتاب الأحكام عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/15"
+                                                },
+                                         "16":  {
+                                                    "title":  "The Book on Blood Money",
+                                                    "titleArabic":  "كتاب الديات عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/16"
+                                                },
+                                         "17":  {
+                                                    "title":  "The Book on Legal Punishments (Al-Hudud)",
+                                                    "titleArabic":  "كتاب الحدود عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/17"
+                                                },
+                                         "18":  {
+                                                    "title":  "The Book on Hunting",
+                                                    "titleArabic":  "كتاب الصيد والذبائح عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/18"
+                                                },
+                                         "19":  {
+                                                    "title":  "The Book on Sacrifices",
+                                                    "titleArabic":  "كتاب الأضاحى عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/19"
+                                                },
+                                         "20":  {
+                                                    "title":  "The Book on Vows and Oaths",
+                                                    "titleArabic":  "كتاب النذور والأيمان عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/20"
+                                                },
+                                         "21":  {
+                                                    "title":  "The Book on Military Expeditions",
+                                                    "titleArabic":  "كتاب السير عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/21"
+                                                },
+                                         "22":  {
+                                                    "title":  "The Book on Virtues of Jihad",
+                                                    "titleArabic":  "كتاب فضائل الجهاد عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/22"
+                                                },
+                                         "23":  {
+                                                    "title":  "The Book on Jihad",
+                                                    "titleArabic":  "كتاب الجهاد عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/23"
+                                                },
+                                         "24":  {
+                                                    "title":  "The Book on Clothing",
+                                                    "titleArabic":  "كتاب اللباس",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/24"
+                                                },
+                                         "25":  {
+                                                    "title":  "The Book on Food",
+                                                    "titleArabic":  "كتاب الأطعمة عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/25"
+                                                },
+                                         "26":  {
+                                                    "title":  "The Book on Drinks",
+                                                    "titleArabic":  "كتاب الأشربة عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/26"
+                                                },
+                                         "27":  {
+                                                    "title":  "Chapters on Righteousness And Maintaining Good Relations With Relatives",
+                                                    "titleArabic":  "كتاب البر والصلة عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/27"
+                                                },
+                                         "28":  {
+                                                    "title":  "Chapters on Medicine",
+                                                    "titleArabic":  "كتاب الطب عن رسول اللَّهِ صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/28"
+                                                },
+                                         "29":  {
+                                                    "title":  "Chapters On Inheritance",
+                                                    "titleArabic":  "كتاب الفرائض عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/29"
+                                                },
+                                         "30":  {
+                                                    "title":  "Chapters On Wasaya (Wills and Testament)",
+                                                    "titleArabic":  "كتاب الوصايا عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/30"
+                                                },
+                                         "31":  {
+                                                    "title":  "Chapters On Wala\u0027 And Gifts",
+                                                    "titleArabic":  "كتاب الولاء والهبة عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/31"
+                                                },
+                                         "32":  {
+                                                    "title":  "Chapters On Al-Qadar",
+                                                    "titleArabic":  "كتاب القدر عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/32"
+                                                },
+                                         "33":  {
+                                                    "title":  "Chapters On Al-Fitan",
+                                                    "titleArabic":  "كتاب الفتن عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/33"
+                                                },
+                                         "34":  {
+                                                    "title":  "Chapters On Dreams",
+                                                    "titleArabic":  "كتاب الرؤيا عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/34"
+                                                },
+                                         "35":  {
+                                                    "title":  "Chapters On Witnesses",
+                                                    "titleArabic":  "كتاب الشهادات عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/35"
+                                                },
+                                         "36":  {
+                                                    "title":  "Chapters On Zuhd",
+                                                    "titleArabic":  "كتاب الزهد عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/36"
+                                                },
+                                         "37":  {
+                                                    "title":  "Chapters on the description of the Day of Judgement, Ar-Riqaq, and Al-Wara\u0027",
+                                                    "titleArabic":  "كتاب صفة القيامة والرقائق والورع عن رسول الله صلى الله",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/37"
+                                                },
+                                         "38":  {
+                                                    "title":  "Chapters on the description of Paradise",
+                                                    "titleArabic":  "كتاب صفة الجنة عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/38"
+                                                },
+                                         "39":  {
+                                                    "title":  "The Book on the Description of Hellfire",
+                                                    "titleArabic":  "كتاب صفة جهنم عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/39"
+                                                },
+                                         "40":  {
+                                                    "title":  "The Book on Faith",
+                                                    "titleArabic":  "كتاب الإيمان عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/40"
+                                                },
+                                         "41":  {
+                                                    "title":  "Chapters on Knowledge",
+                                                    "titleArabic":  "كتاب العلم عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/41"
+                                                },
+                                         "42":  {
+                                                    "title":  "Chapters on Seeking Permission",
+                                                    "titleArabic":  "كتاب الاستئذان والآداب عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/42"
+                                                },
+                                         "43":  {
+                                                    "title":  "Chapters on Manners",
+                                                    "titleArabic":  "كتاب الأدب عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/43"
+                                                },
+                                         "44":  {
+                                                    "title":  "Chapters on Parables",
+                                                    "titleArabic":  "كتاب الأمثال عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/44"
+                                                },
+                                         "45":  {
+                                                    "title":  "Chapters on The Virtues of the Qur\u0027an",
+                                                    "titleArabic":  "كتاب ثواب القرآن عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/45"
+                                                },
+                                         "46":  {
+                                                    "title":  "Chapters on Recitation",
+                                                    "titleArabic":  "كتاب القراءات عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/46"
+                                                },
+                                         "47":  {
+                                                    "title":  "Chapters on Tafsir",
+                                                    "titleArabic":  "كتاب تفسير القرآن عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/47"
+                                                },
+                                         "48":  {
+                                                    "title":  "Chapters on Supplication",
+                                                    "titleArabic":  "كتاب الدعوات عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/48"
+                                                },
+                                         "49":  {
+                                                    "title":  "Chapters on Virtues",
+                                                    "titleArabic":  "كتاب المناقب عن رسول الله صلى الله عليه وسلم",
+                                                    "sourceUrl":  "https://sunnah.com/tirmidhi/49"
+                                                }
+                                     },
+                        "nasai":  {
+                                      "1":  {
+                                                "title":  "The Book of Purification",
+                                                "titleArabic":  "كتاب الطهارة",
+                                                "sourceUrl":  "https://sunnah.com/nasai/1"
+                                            },
+                                      "2":  {
+                                                "title":  "The Book of Water",
+                                                "titleArabic":  "كتاب المياه",
+                                                "sourceUrl":  "https://sunnah.com/nasai/2"
+                                            },
+                                      "3":  {
+                                                "title":  "The Book of Menstruation and Istihadah",
+                                                "titleArabic":  "كتاب الحيض والاستحاضة",
+                                                "sourceUrl":  "https://sunnah.com/nasai/3"
+                                            },
+                                      "4":  {
+                                                "title":  "The Book of Ghusl and Tayammum",
+                                                "titleArabic":  "كتاب الغسل والتيمم",
+                                                "sourceUrl":  "https://sunnah.com/nasai/4"
+                                            },
+                                      "5":  {
+                                                "title":  "The Book of Salah",
+                                                "titleArabic":  "كتاب الصلاة",
+                                                "sourceUrl":  "https://sunnah.com/nasai/5"
+                                            },
+                                      "6":  {
+                                                "title":  "The Book of the Times (of Prayer)",
+                                                "titleArabic":  "كتاب المواقيت",
+                                                "sourceUrl":  "https://sunnah.com/nasai/6"
+                                            },
+                                      "7":  {
+                                                "title":  "The Book of the Adhan (The Call to Prayer)",
+                                                "titleArabic":  "كتاب الأذان",
+                                                "sourceUrl":  "https://sunnah.com/nasai/7"
+                                            },
+                                      "8":  {
+                                                "title":  "The Book of the Masjids",
+                                                "titleArabic":  "كتاب المساجد",
+                                                "sourceUrl":  "https://sunnah.com/nasai/8"
+                                            },
+                                      "9":  {
+                                                "title":  "The Book of the Qiblah",
+                                                "titleArabic":  "كتاب القبلة",
+                                                "sourceUrl":  "https://sunnah.com/nasai/9"
+                                            },
+                                      "10":  {
+                                                 "title":  "The Book of Leading the Prayer (Al-Imamah)",
+                                                 "titleArabic":  "كتاب الإمامة",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/10"
+                                             },
+                                      "11":  {
+                                                 "title":  "The Book of the Commencement of the Prayer",
+                                                 "titleArabic":  "كتاب الافتتاح",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/11"
+                                             },
+                                      "12":  {
+                                                 "title":  "The Book of The At-Tatbiq (Clasping One\u0027s Hands Together)",
+                                                 "titleArabic":  "كتاب التطبيق",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/12"
+                                             },
+                                      "13":  {
+                                                 "title":  "The Book of Forgetfulness (In Prayer)",
+                                                 "titleArabic":  "كتاب السهو",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/13"
+                                             },
+                                      "14":  {
+                                                 "title":  "The Book of Jumu\u0027ah (Friday Prayer)",
+                                                 "titleArabic":  "كتاب الجمعة",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/14"
+                                             },
+                                      "15":  {
+                                                 "title":  "The Book of Shortening the Prayer When Traveling",
+                                                 "titleArabic":  "كتاب تقصير الصلاة فى السفر",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/15"
+                                             },
+                                      "16":  {
+                                                 "title":  "The Book of Eclipses",
+                                                 "titleArabic":  "كتاب الكسوف",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/16"
+                                             },
+                                      "17":  {
+                                                 "title":  "The Book of Praying for Rain (Al-Istisqa\u0027)",
+                                                 "titleArabic":  "كتاب الاستسقاء",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/17"
+                                             },
+                                      "18":  {
+                                                 "title":  "The Book of the Fear Prayer",
+                                                 "titleArabic":  "كتاب صلاة الخوف",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/18"
+                                             },
+                                      "19":  {
+                                                 "title":  "The Book of the Prayer for the Two \u0027Eids",
+                                                 "titleArabic":  "كتاب صلاة العيدين",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/19"
+                                             },
+                                      "20":  {
+                                                 "title":  "The Book of Qiyam Al-Lail (The Night Prayer) and Voluntary Prayers During the Day",
+                                                 "titleArabic":  "كتاب قيام الليل وتطوع النهار",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/20"
+                                             },
+                                      "21":  {
+                                                 "title":  "The Book of Funerals",
+                                                 "titleArabic":  "كتاب الجنائز",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/21"
+                                             },
+                                      "22":  {
+                                                 "title":  "The Book of Fasting",
+                                                 "titleArabic":  "كتاب الصيام",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/22"
+                                             },
+                                      "23":  {
+                                                 "title":  "The Book of Zakah",
+                                                 "titleArabic":  "كتاب الزكاة",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/23"
+                                             },
+                                      "24":  {
+                                                 "title":  "The Book of Hajj",
+                                                 "titleArabic":  "كتاب مناسك الحج",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/24"
+                                             },
+                                      "25":  {
+                                                 "title":  "The Book of Jihad",
+                                                 "titleArabic":  "كتاب الجهاد",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/25"
+                                             },
+                                      "26":  {
+                                                 "title":  "The Book of Marriage",
+                                                 "titleArabic":  "كتاب النكاح",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/26"
+                                             },
+                                      "27":  {
+                                                 "title":  "The Book of Divorce",
+                                                 "titleArabic":  "كتاب الطلاق",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/27"
+                                             },
+                                      "28":  {
+                                                 "title":  "The Book of Horses, Races and Shooting",
+                                                 "titleArabic":  "كتاب الخيل",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/28"
+                                             },
+                                      "29":  {
+                                                 "title":  "The Book of Endowments",
+                                                 "titleArabic":  "كتاب الإحباس",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/29"
+                                             },
+                                      "30":  {
+                                                 "title":  "The Book of Wills",
+                                                 "titleArabic":  "كتاب الوصايا",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/30"
+                                             },
+                                      "31":  {
+                                                 "title":  "The Book of Presents",
+                                                 "titleArabic":  "كتاب النحل",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/31"
+                                             },
+                                      "32":  {
+                                                 "title":  "The Book of Gifts",
+                                                 "titleArabic":  "كتاب الهبة",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/32"
+                                             },
+                                      "33":  {
+                                                 "title":  "The Book of ar-Ruqba",
+                                                 "titleArabic":  "كتاب الرقبى",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/33"
+                                             },
+                                      "34":  {
+                                                 "title":  "The Book of \u0027Umra",
+                                                 "titleArabic":  "كتاب العمرى",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/34"
+                                             },
+                                      "35":  {
+                                                 "title":  "The Book of Oaths and Vows",
+                                                 "titleArabic":  "كتاب الأيمان والنذور",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/35"
+                                             },
+                                      "36":  {
+                                                 "title":  "The Book of the Kind Treatment of Women",
+                                                 "titleArabic":  "كتاب عشرة النساء",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/36"
+                                             },
+                                      "37":  {
+                                                 "title":  "The Book of Fighting [The Prohibition of Bloodshed]",
+                                                 "titleArabic":  "كتاب تحريم الدم",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/37"
+                                             },
+                                      "38":  {
+                                                 "title":  "The Book of Distribution of Al-Fay\u0027",
+                                                 "titleArabic":  "كتاب قسم الفىء",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/38"
+                                             },
+                                      "39":  {
+                                                 "title":  "The Book of al-Bay\u0027ah",
+                                                 "titleArabic":  "كتاب البيعة",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/39"
+                                             },
+                                      "40":  {
+                                                 "title":  "The Book of al-\u0027Aqiqah",
+                                                 "titleArabic":  "كتاب العقيقة",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/40"
+                                             },
+                                      "41":  {
+                                                 "title":  "The Book of al-Fara\u0027 and al-\u0027Atirah",
+                                                 "titleArabic":  "كتاب الفرع والعتيرة",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/41"
+                                             },
+                                      "42":  {
+                                                 "title":  "The Book of Hunting and Slaughtering",
+                                                 "titleArabic":  "كتاب الصيد والذبائح",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/42"
+                                             },
+                                      "43":  {
+                                                 "title":  "The Book of ad-Dahaya (Sacrifices)",
+                                                 "titleArabic":  "كتاب الضحايا",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/43"
+                                             },
+                                      "44":  {
+                                                 "title":  "The Book of Financial Transactions",
+                                                 "titleArabic":  "كتاب البيوع",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/44"
+                                             },
+                                      "45":  {
+                                                 "title":  "The Book of Oaths (qasamah), Retaliation and Blood Money",
+                                                 "titleArabic":  "كتاب القسامة",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/45"
+                                             },
+                                      "46":  {
+                                                 "title":  "The Book of Cutting off the Hand of the Thief",
+                                                 "titleArabic":  "كتاب قطع السارق",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/46"
+                                             },
+                                      "47":  {
+                                                 "title":  "The Book Of Faith and its Signs",
+                                                 "titleArabic":  "كتاب الإيمان وشرائعه",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/47"
+                                             },
+                                      "48":  {
+                                                 "title":  "The Book of Adornment",
+                                                 "titleArabic":  "كتاب الزينة من السنن",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/48"
+                                             },
+                                      "49":  {
+                                                 "title":  "The Book of the Etiquette of Judges",
+                                                 "titleArabic":  "كتاب آداب القضاة",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/49"
+                                             },
+                                      "50":  {
+                                                 "title":  "The Book of Seeking Refuge with Allah",
+                                                 "titleArabic":  "كتاب الاستعاذة",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/50"
+                                             },
+                                      "51":  {
+                                                 "title":  "The Book of Drinks",
+                                                 "titleArabic":  "كتاب الأشربة",
+                                                 "sourceUrl":  "https://sunnah.com/nasai/51"
+                                             }
+                                  },
+                        "ibnmajah":  {
+                                         "1":  {
+                                                   "title":  "The Book of Purification and its Sunnah",
+                                                   "titleArabic":  "كتاب الطهارة وسننها",
+                                                   "sourceUrl":  "https://sunnah.com/ibnmajah/1"
+                                               },
+                                         "2":  {
+                                                   "title":  "The Book of the Prayer",
+                                                   "titleArabic":  "كتاب الصلاة",
+                                                   "sourceUrl":  "https://sunnah.com/ibnmajah/2"
+                                               },
+                                         "3":  {
+                                                   "title":  "The Book of the Adhan and the Sunnah Regarding It",
+                                                   "titleArabic":  "كتاب الأذان والسنة فيها",
+                                                   "sourceUrl":  "https://sunnah.com/ibnmajah/3"
+                                               },
+                                         "4":  {
+                                                   "title":  "The Book On The Mosques And The Congregations",
+                                                   "titleArabic":  "كتاب المساجد والجماعات",
+                                                   "sourceUrl":  "https://sunnah.com/ibnmajah/4"
+                                               },
+                                         "5":  {
+                                                   "title":  "Establishing the Prayer and the Sunnah Regarding Them",
+                                                   "titleArabic":  "كتاب إقامة الصلاة والسنة فيها",
+                                                   "sourceUrl":  "https://sunnah.com/ibnmajah/5"
+                                               },
+                                         "6":  {
+                                                   "title":  "Chapters Regarding Funerals",
+                                                   "titleArabic":  "كتاب الجنائز",
+                                                   "sourceUrl":  "https://sunnah.com/ibnmajah/6"
+                                               },
+                                         "7":  {
+                                                   "title":  "Fasting",
+                                                   "titleArabic":  "كتاب الصيام",
+                                                   "sourceUrl":  "https://sunnah.com/ibnmajah/7"
+                                               },
+                                         "8":  {
+                                                   "title":  "The Chapters Regarding Zakat",
+                                                   "titleArabic":  "كتاب الزكاة",
+                                                   "sourceUrl":  "https://sunnah.com/ibnmajah/8"
+                                               },
+                                         "9":  {
+                                                   "title":  "The Chapters on Marriage",
+                                                   "titleArabic":  "كتاب النكاح",
+                                                   "sourceUrl":  "https://sunnah.com/ibnmajah/9"
+                                               },
+                                         "10":  {
+                                                    "title":  "The Chapters on Divorce",
+                                                    "titleArabic":  "كتاب الطلاق",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/10"
+                                                },
+                                         "11":  {
+                                                    "title":  "The Chapters on Expiation",
+                                                    "titleArabic":  "كتاب الكفارات",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/11"
+                                                },
+                                         "12":  {
+                                                    "title":  "The Chapters on Business Transactions",
+                                                    "titleArabic":  "كتاب التجارات",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/12"
+                                                },
+                                         "13":  {
+                                                    "title":  "The Chapters on Rulings",
+                                                    "titleArabic":  "كتاب الأحكام",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/13"
+                                                },
+                                         "14":  {
+                                                    "title":  "The Chapters on Gifts",
+                                                    "titleArabic":  "كتاب الهبات",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/14"
+                                                },
+                                         "15":  {
+                                                    "title":  "The Chapters on Charity",
+                                                    "titleArabic":  "كتاب الصدقات",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/15"
+                                                },
+                                         "16":  {
+                                                    "title":  "The Chapters on Pawning",
+                                                    "titleArabic":  "كتاب الرهون",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/16"
+                                                },
+                                         "17":  {
+                                                    "title":  "The Chapters on Pre-emption",
+                                                    "titleArabic":  "كتاب الشفعة",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/17"
+                                                },
+                                         "18":  {
+                                                    "title":  "The Chapters on Lost Property",
+                                                    "titleArabic":  "كتاب اللقطة",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/18"
+                                                },
+                                         "19":  {
+                                                    "title":  "The Chapters on Manumission (of Slaves)",
+                                                    "titleArabic":  "كتاب العتق",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/19"
+                                                },
+                                         "20":  {
+                                                    "title":  "The Chapters on Legal Punishments",
+                                                    "titleArabic":  "كتاب الحدود",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/20"
+                                                },
+                                         "21":  {
+                                                    "title":  "The Chapters on Blood Money",
+                                                    "titleArabic":  "كتاب الديات",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/21"
+                                                },
+                                         "22":  {
+                                                    "title":  "The Chapters on Wills",
+                                                    "titleArabic":  "كتاب الوصايا",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/22"
+                                                },
+                                         "23":  {
+                                                    "title":  "Chapters on Shares of Inheritance",
+                                                    "titleArabic":  "كتاب الفرائض",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/23"
+                                                },
+                                         "24":  {
+                                                    "title":  "The Chapters on Jihad",
+                                                    "titleArabic":  "كتاب الجهاد",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/24"
+                                                },
+                                         "25":  {
+                                                    "title":  "Chapters on Hajj Rituals",
+                                                    "titleArabic":  "كتاب المناسك",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/25"
+                                                },
+                                         "26":  {
+                                                    "title":  "Chapters on Sacrifices",
+                                                    "titleArabic":  "كتاب الأضاحي",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/26"
+                                                },
+                                         "27":  {
+                                                    "title":  "Chapters on Slaughtering",
+                                                    "titleArabic":  "كتاب الذبائح",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/27"
+                                                },
+                                         "28":  {
+                                                    "title":  "Chapters on Hunting",
+                                                    "titleArabic":  "كتاب الصيد",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/28"
+                                                },
+                                         "29":  {
+                                                    "title":  "Chapters on Food",
+                                                    "titleArabic":  "كتاب الأطعمة",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/29"
+                                                },
+                                         "30":  {
+                                                    "title":  "Chapters on Drinks",
+                                                    "titleArabic":  "كتاب الأشربة",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/30"
+                                                },
+                                         "31":  {
+                                                    "title":  "Chapters on Medicine",
+                                                    "titleArabic":  "كتاب الطب",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/31"
+                                                },
+                                         "32":  {
+                                                    "title":  "Chapters on Dress",
+                                                    "titleArabic":  "كتاب اللباس",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/32"
+                                                },
+                                         "33":  {
+                                                    "title":  "Etiquette",
+                                                    "titleArabic":  "كتاب الأدب",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/33"
+                                                },
+                                         "34":  {
+                                                    "title":  "Supplication",
+                                                    "titleArabic":  "كتاب الدعاء",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/34"
+                                                },
+                                         "35":  {
+                                                    "title":  "Interpretation of Dreams",
+                                                    "titleArabic":  "كتاب تعبير الرؤيا",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/35"
+                                                },
+                                         "36":  {
+                                                    "title":  "Tribulations",
+                                                    "titleArabic":  "كتاب الفتن",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/36"
+                                                },
+                                         "37":  {
+                                                    "title":  "Zuhd",
+                                                    "titleArabic":  "كتاب الزهد",
+                                                    "sourceUrl":  "https://sunnah.com/ibnmajah/37"
+                                                }
+                                     }
+                    }
+}

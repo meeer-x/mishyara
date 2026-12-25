@@ -1,0 +1,22 @@
+{
+  "name": "mishyara",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An evidence-first Islamic learning and source discovery platform.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "predev": "npm run build",
+    "dev": "npx netlify-cli dev",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.121.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

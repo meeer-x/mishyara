@@ -1,0 +1,98 @@
+{
+  "quran": {
+    "provider": "AlQuran Cloud API",
+    "baseUrl": "https://api.alquran.cloud/v1",
+    "arabicEdition": "quran-uthmani",
+    "englishEdition": "en.sahih",
+    "urduEdition": "ur.jalandhry",
+    "translationAttribution": {
+      "en.sahih": "Saheeh International",
+      "ur.jalandhry": "Jalandhry"
+    },
+    "rightsNote": "The API response and documentation do not establish a single redistribution licence for every Arabic-text or translation edition. Check the relevant edition rights and API terms before redistribution, caching or commercial use."
+  },
+  "hadith": {
+    "provider": "Sunnah.com",
+    "baseUrl": "https://sunnah.com",
+    "datasetUrl": "https://huggingface.co/datasets/meeAtif/hadith_datasets",
+    "datasetRevision": "cd62605e4fef3c46968a5f9fdcccbbbffdf631b5",
+    "declaredDatasetLicense": "MIT",
+    "dataNote": "The user identified this Hugging Face dataset as the likely source of the local JSON files and approved publishing on the basis of its declared MIT license. Records retain Sunnah.com Reference URLs. The card does not document upstream rights or provenance for the Arabic and English texts, and the local files have not been independently matched to that dataset.",
+    "rightsNote": "Published under the dataset card's declared MIT license at the user's direction; this does not independently verify rights in upstream third-party texts.",
+    "schemaNote": "The files have no separate narrator field. A narrator is displayed only when explicitly identifiable in the English translation preamble. Chapter_Number duplicates the book number shown in In-book reference; the UI does not present it as a chapter number. Grade source is retained only when stated in the Grade field.",
+    "collections": [
+      {
+        "id": "bukhari",
+        "name": "Sahih al-Bukhari",
+        "arabicName": "صحيح البخاري",
+        "compiler": "Muhammad ibn Isma'il al-Bukhari",
+        "description": "A major Sunni Hadith collection compiled by Muhammad ibn Isma'il al-Bukhari.",
+        "url": "https://sunnah.com/bukhari",
+        "slug": "bukhari",
+        "dataFile": "Sahih%20al-Bukhari.json",
+        "entryCount": 7277,
+        "bookCount": 97
+      },
+      {
+        "id": "muslim",
+        "name": "Sahih Muslim",
+        "arabicName": "صحيح مسلم",
+        "compiler": "Muslim ibn al-Hajjaj",
+        "description": "A major Sunni Hadith collection compiled by Muslim ibn al-Hajjaj.",
+        "url": "https://sunnah.com/muslim",
+        "slug": "muslim",
+        "dataFile": "Sahih%20Muslim.json",
+        "entryCount": 7368,
+        "bookCount": 56
+      },
+      {
+        "id": "abudawud",
+        "name": "Sunan Abi Dawud",
+        "arabicName": "سنن أبي داود",
+        "compiler": "Abu Dawud al-Sijistani",
+        "description": "A Sunan collection compiled by Abu Dawud al-Sijistani.",
+        "url": "https://sunnah.com/abudawud",
+        "slug": "abudawud",
+        "dataFile": "Sunan%20Abi%20Dawud.json",
+        "entryCount": 5276,
+        "bookCount": 43
+      },
+      {
+        "id": "tirmidhi",
+        "name": "Jami' at-Tirmidhi",
+        "arabicName": "جامع الترمذي",
+        "compiler": "Muhammad ibn 'Isa at-Tirmidhi",
+        "description": "A Hadith collection compiled by Muhammad ibn 'Isa at-Tirmidhi.",
+        "url": "https://sunnah.com/tirmidhi",
+        "slug": "tirmidhi",
+        "dataFile": "Jami%60%20at-Tirmidhi.json",
+        "entryCount": 4053,
+        "bookCount": 49
+      },
+      {
+        "id": "nasai",
+        "name": "Sunan an-Nasa'i",
+        "arabicName": "سنن النسائي",
+        "compiler": "Ahmad ibn Shu'ayb an-Nasa'i",
+        "description": "A Sunan collection compiled by Ahmad ibn Shu'ayb an-Nasa'i.",
+        "url": "https://sunnah.com/nasai",
+        "slug": "nasai",
+        "dataFile": "Sunan%20an-Nasa%27i.json",
+        "entryCount": 5685,
+        "bookCount": 51
+      },
+      {
+        "id": "ibnmajah",
+        "name": "Sunan Ibn Majah",
+        "arabicName": "سنن ابن ماجه",
+        "compiler": "Muhammad ibn Yazid Ibn Majah",
+        "description": "A Sunan collection compiled by Muhammad ibn Yazid Ibn Majah.",
+        "url": "https://sunnah.com/ibnmajah",
+        "slug": "ibnmajah",
+        "dataFile": "Sunan%20Ibn%20Majah.json",
+        "entryCount": 4079,
+        "bookCount": 37
+      }
+    ]
+  }
+}

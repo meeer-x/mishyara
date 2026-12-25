@@ -1,0 +1,305 @@
+import { createClient } from "@supabase/supabase-js";
+
+const BOOKMARK_KEY = "mishyara.bookmarks.v1";
+const listeners = new Set();
+let client;
+let initialization;
+let pendingSync;
+let accountState = {
+  status: "loading",
+  configured: false,
+  user: null,
+  recovery: false,
+  syncing: false,
+  error: ""
+};
+
+function emit() {
+  const snapshot = getAccountState();
+  for (const listener of listeners) listener(snapshot);
+  window.dispatchEvent(new CustomEvent("mishyara:saved-references-changed"));
+}
+
+function normalizeSavedReference(item) {
+  if (!item || typeof item.id !== "string" || typeof item.label !== "string" ||
+      !["quran", "hadith"].includes(item.type)) return null;
+  return {
+    id: item.id,
+    type: item.type,
+    label: item.label,
+    sourceUrl: typeof item.sourceUrl === "string" ? item.sourceUrl : null,
+    savedAt: typeof item.savedAt === "string" ? item.savedAt : new Date().toISOString()
+  };
+}
+
+export function getSavedReferences() {
+  try {
+    const items = JSON.parse(localStorage.getItem(BOOKMARK_KEY) || "[]");
+    return Array.isArray(items)
+      ? items.map(normalizeSavedReference).filter(Boolean).slice(0, 250)
+      : [];
+  } catch (error) {
+    console.error("Could not read saved references.", error);
+    return [];
+  }
+}
+
+function storeSavedReferences(items) {
+  const normalized = items.map(normalizeSavedReference).filter(Boolean).slice(0, 250);
+  localStorage.setItem(BOOKMARK_KEY, JSON.stringify(normalized));
+  emit();
+  return normalized;
+}
+
+export function getAccountState() {
+  return { ...accountState };
+}
+
+export function subscribeAccount(listener) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function setAccountState(changes) {
+  accountState = { ...accountState, ...changes };
+  emit();
+}
+
+function cloudRows(items) {
+  return items.map((item) => ({
+    id: item.id,
+    user_id: accountState.user.id,
+    type: item.type,
+    label: item.label,
+    source_url: item.sourceUrl || null,
+    saved_at: item.savedAt
+  }));
+}
+
+async function performSync() {
+  if (!client || !accountState.user) return;
+  setAccountState({ syncing: true, error: "" });
+  try {
+    const { data, error } = await client
+      .from("saved_references")
+      .select("id,type,label,source_url,saved_at")
+      .eq("user_id", accountState.user.id)
+      .order("saved_at", { ascending: false })
+      .limit(250);
+    if (error) throw error;
+
+    const remoteItems = (data || []).map((row) => normalizeSavedReference({
+      id: row.id,
+      type: row.type,
+      label: row.label,
+      sourceUrl: row.source_url,
+      savedAt: row.saved_at
+    })).filter(Boolean);
+    const localItems = getSavedReferences();
+    const merged = new Map(remoteItems.map((item) => [item.id, item]));
+    for (const item of localItems) merged.set(item.id, item);
+    const savedItems = [...merged.values()]
+      .sort((a, b) => Date.parse(b.savedAt) - Date.parse(a.savedAt))
+      .slice(0, 250);
+
+    if (localItems.length) {
+      const { error: upsertError } = await client
+        .from("saved_references")
+        .upsert(cloudRows(localItems), { onConflict: "user_id,id" });
+      if (upsertError) throw upsertError;
+    }
+    storeSavedReferences(savedItems);
+    setAccountState({ syncing: false, error: "" });
+  } catch (error) {
+    setAccountState({
+      syncing: false,
+      error: `Cloud sync failed. Your device saves are unchanged. ${error.message || "Try again later."}`
+    });
+    throw error;
+  }
+}
+
+export function syncSavedReferences() {
+  if (pendingSync) return pendingSync;
+  pendingSync = performSync().finally(() => {
+    pendingSync = null;
+  });
+  return pendingSync;
+}
+
+export async function initializeAccount() {
+  if (initialization) return initialization;
+  initialization = (async () => {
+    try {
+      const response = await fetch("/.netlify/functions/auth-config", { cache: "no-store" });
+      const config = await response.json();
+      if (!response.ok) {
+        accountState = {
+          status: response.status === 503 ? "unconfigured" : "unavailable",
+          configured: false,
+          user: null,
+          recovery: false,
+          syncing: false,
+          error: config.error || "Authentication configuration is unavailable."
+        };
+        emit();
+        return getAccountState();
+      }
+      if (typeof config.url !== "string" || typeof config.publishableKey !== "string") {
+        throw new Error("Authentication configuration is incomplete.");
+      }
+
+      client = createClient(config.url, config.publishableKey, {
+        auth: {
+          autoRefreshToken: true,
+          persistSession: true,
+          detectSessionInUrl: true
+        }
+      });
+      accountState = {
+        ...accountState,
+        status: "loading",
+        configured: true,
+      };
+      client.auth.onAuthStateChange((event, session) => {
+        accountState = {
+          ...accountState,
+          status: session?.user ? "signed-in" : "signed-out",
+          user: session?.user || null,
+          recovery: event === "PASSWORD_RECOVERY",
+          error: ""
+        };
+        emit();
+        if (event === "PASSWORD_RECOVERY" && location.hash !== "#profile") {
+          location.hash = "#profile";
+        }
+        if (event === "SIGNED_IN" && session?.user) {
+          setTimeout(() => syncSavedReferences().catch((syncError) =>
+            console.error("Could not sync saved references after sign-in.", syncError)
+          ), 0);
+        }
+      });
+      const { data, error } = await client.auth.getSession();
+      if (error) throw error;
+      accountState = {
+        ...accountState,
+        status: data.session?.user ? "signed-in" : "signed-out",
+        configured: true,
+        user: data.session?.user || null,
+        syncing: false,
+        error: ""
+      };
+      emit();
+      if (accountState.user) {
+        try {
+          await syncSavedReferences();
+        } catch (syncError) {
+          console.error("Could not sync saved references during account initialization.", syncError);
+        }
+      }
+    } catch (error) {
+      console.error("Could not initialize Supabase authentication.", error);
+      accountState = {
+        status: "unavailable",
+        configured: false,
+        user: null,
+        syncing: false,
+        error: error.message || "Authentication is unavailable."
+      };
+      emit();
+    }
+    return getAccountState();
+  })();
+  return initialization;
+}
+
+function requireClient() {
+  if (!client) throw new Error("Sign-in is not configured. Set the Supabase project values first.");
+  return client;
+}
+
+export async function signIn(email, password) {
+  const authClient = requireClient();
+  const { error } = await authClient.auth.signInWithPassword({ email, password });
+  if (error) throw error;
+  await syncSavedReferences();
+}
+
+export async function signUp(email, password) {
+  const authClient = requireClient();
+  const { data, error } = await authClient.auth.signUp({
+    email,
+    password,
+    options: { emailRedirectTo: location.origin }
+  });
+  if (error) throw error;
+  if (data.session) await syncSavedReferences();
+  return Boolean(data.session);
+}
+
+export async function sendPasswordReset(email) {
+  const authClient = requireClient();
+  const { error } = await authClient.auth.resetPasswordForEmail(email, {
+    redirectTo: location.origin
+  });
+  if (error) throw error;
+}
+
+export async function updatePassword(password) {
+  const authClient = requireClient();
+  const { error } = await authClient.auth.updateUser({ password });
+  if (error) throw error;
+  setAccountState({ recovery: false, error: "" });
+}
+
+export async function signOut() {
+  const authClient = requireClient();
+  const { error } = await authClient.auth.signOut();
+  if (error) throw error;
+}
+
+export async function toggleSavedReference(item) {
+  const saved = normalizeSavedReference(item);
+  if (!saved) throw new Error("This saved reference is not valid.");
+  const items = getSavedReferences();
+  const existing = items.findIndex((entry) => entry.id === saved.id);
+
+  if (existing >= 0) {
+    if (client && accountState.user) {
+      const { error } = await client.from("saved_references")
+        .delete()
+        .eq("user_id", accountState.user.id)
+        .eq("id", saved.id);
+      if (error) throw error;
+    }
+    items.splice(existing, 1);
+    storeSavedReferences(items);
+    return { saved: false, cloudSynced: Boolean(client && accountState.user) };
+  }
+
+  if (items.length >= 250) throw new Error("This device's saved-reference limit has been reached.");
+  saved.savedAt = new Date().toISOString();
+  items.unshift(saved);
+  storeSavedReferences(items);
+
+  if (client && accountState.user) {
+    const { error } = await client.from("saved_references")
+      .upsert(cloudRows([saved]), { onConflict: "user_id,id" });
+    if (error) {
+      setAccountState({ error: `Saved on this device, but cloud sync failed: ${error.message}` });
+      return { saved: true, cloudSynced: false, error };
+    }
+  }
+  return { saved: true, cloudSynced: Boolean(client && accountState.user) };
+}
+
+export async function removeSavedReference(id) {
+  if (client && accountState.user) {
+    const { error } = await client.from("saved_references")
+      .delete()
+      .eq("user_id", accountState.user.id)
+      .eq("id", id);
+    if (error) throw error;
+  }
+  storeSavedReferences(getSavedReferences().filter((item) => item.id !== id));
+}

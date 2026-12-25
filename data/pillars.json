@@ -1,0 +1,57 @@
+[
+  {
+    "id": "shahada",
+    "name": "Shahada",
+    "arabic": "الشهادة",
+    "transliteration": "Testimony of faith",
+    "introduction": "The testimony of faith is central to Muslim belief. These Quran references are a starting point for reading about divine oneness and seeking forgiveness; they are not a complete account of the Shahada.",
+    "study": "Read the cited passages in their surrounding context and compare the published translation with the Arabic text. The references are a reading path, not a complete treatment of creed.",
+    "guidance": "For questions of belief, conversion or personal religious obligations, speak with a trusted, qualified teacher who can understand your circumstances.",
+    "references": ["3:18", "47:19"],
+    "related": ["salah", "zakat"]
+  },
+  {
+    "id": "salah",
+    "name": "Salah",
+    "arabic": "الصلاة",
+    "transliteration": "Prayer",
+    "introduction": "The Quran repeatedly commands the establishment of prayer. Read these passages in context; detailed rulings on prayer require qualified instruction.",
+    "study": "The Quranic references introduce prayer's place in worship and remembrance. They do not set out every practical detail of prayer or the many legal discussions around it.",
+    "guidance": "Learn the prayer's recitation and movements with a qualified teacher or a trusted local learning resource. Ask a scholar about missed prayers, illness, travel or other individual circumstances.",
+    "references": ["2:43", "29:45"],
+    "related": ["shahada", "sawm"]
+  },
+  {
+    "id": "zakat",
+    "name": "Zakat",
+    "arabic": "الزكاة",
+    "transliteration": "Obligatory almsgiving",
+    "introduction": "The Quran connects prayer and almsgiving and describes categories of recipients. This overview is not a calculation guide or a ruling about individual circumstances.",
+    "study": "The references introduce giving and the categories named in the Quran. Calculation, eligible assets, timing and recipient questions involve detailed juristic guidance.",
+    "guidance": "Keep records of relevant assets and seek advice from a qualified scholar or reputable zakat body familiar with your school and circumstances.",
+    "references": ["2:43", "9:60"],
+    "related": ["shahada", "hajj"]
+  },
+  {
+    "id": "sawm",
+    "name": "Sawm",
+    "arabic": "الصوم",
+    "transliteration": "Fasting",
+    "introduction": "The Quran discusses fasting in Ramadan and its purpose. Exemptions and individual circumstances should be discussed with a qualified scholar.",
+    "study": "Read the cited verses together: they discuss fasting, its stated purpose and concessions. This overview is not individual medical or legal advice.",
+    "guidance": "For illness, pregnancy, travel, medication or missed fasts, consult a qualified scholar; for health risks, speak with a clinician as well.",
+    "references": ["2:183", "2:185"],
+    "related": ["salah", "hajj"]
+  },
+  {
+    "id": "hajj",
+    "name": "Hajj",
+    "arabic": "الحج",
+    "transliteration": "Pilgrimage",
+    "introduction": "The Quran refers to pilgrimage to the Sacred House and gives guidance about Hajj. Consult qualified teachers for practical rites and personal circumstances.",
+    "study": "These references offer a starting point for reading about pilgrimage and its rites. A complete guide requires reliable instruction and attention to the relevant legal tradition.",
+    "guidance": "Use current official pilgrimage guidance for logistics and consult qualified scholars for rites, accessibility, health and personal circumstances.",
+    "references": ["3:97", "2:196"],
+    "related": ["salah", "zakat"]
+  }
+]

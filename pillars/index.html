@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Explore the five pillars of Islam with source-linked Quran passages and educational context.">
+    <title>The Pillars — MISHYARA</title>
+    <link rel="icon" href="../logo.png" type="image/png">
+    <link rel="preconnect" href="https://api.alquran.cloud">
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="../#home" aria-label="MISHYARA home"><img class="wordmark-logo" src="../logo.png" alt=""><span>MISHYARA</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span></button>
+      <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
+        <a href="../#home">Home</a><a href="../#ask">Ask MISHYARA</a><a href="../#quran">Quran</a><a href="../basics/">Basics</a><a href="./" aria-current="page">Pillars</a><a href="../#hadith">Kutub Al Sittah</a><a href="../schools/">Schools</a><a href="../#about">About</a><a href="../#profile">Profile</a>
+      </nav>
+    </header>
+    <main id="main-content" class="content-page">
+      <div class="page-heading"><p class="eyebrow"><span></span> FOUNDATIONS</p><h1>The five pillars.</h1><p>Choose a pillar to explore its place in Islamic practice, a careful introductory learning guide and live Quran passages. These pages are educational—not legal rulings.</p></div>
+      <div id="pillars-list" class="knowledge-grid"></div>
+      <dialog id="pillar-detail" class="topic-detail" aria-labelledby="pillar-detail-title" hidden></dialog>
+      <p class="source-attribution">Quran passages are loaded live from <a href="https://alquran.cloud/" target="_blank" rel="noopener noreferrer">AlQuran Cloud</a>. Hadith records are available separately in the Kutub Al Sittah library; consult qualified scholars for rulings.</p>
+    </main>
+    <footer class="site-footer"><a class="wordmark footer-wordmark" href="../#home"><img class="wordmark-logo" src="../logo.png" alt=""><span>MISHYARA</span></a><span>Learn. Explore. Reflect.</span><a href="../#about">Sources &amp; limitations</a><span class="footer-note">An educational research platform—not a fatwa service.</span></footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="../assets/js/pillars.js"></script>
+  </body>
+</html>
