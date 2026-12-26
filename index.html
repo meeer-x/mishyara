@@ -8,7 +8,7 @@
     <title>MISHYARA — Learn. Explore. Reflect.</title>
     <link rel="icon" href="logo.png" type="image/png">
     <link rel="preconnect" href="https://api.alquran.cloud">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=profile-username-20261226">
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -74,8 +74,8 @@
           <textarea id="ask-question" name="question" rows="3" maxlength="300" placeholder="For example: What does the Quran say about patience during difficult times?" required></textarea>
           <div class="ask-options">
             <label for="source-scope">Sources to search<select id="source-scope" name="sourceScope"><option value="all">Quran and Hadith</option><option value="quran">Quran only</option><option value="hadith">Hadith only</option></select></label>
-            <label for="hadith-collection-scope">Hadith collections<select id="hadith-collection-scope" name="hadithCollection"><option value="all">All six (downloads each file)</option></select></label>
-            <p>Hadith search reads the selected local collection file(s); searching all six may download about 64 MiB. Choose one collection to reduce data use.</p>
+            <label for="hadith-collection-scope">Hadith collections<select id="hadith-collection-scope" name="hadithCollection"><option value="all">All six (searches Supabase)</option></select></label>
+            <p>Hadith search checks the selected Supabase collections and retrieves matching source records.</p>
           </div>
           <div class="form-footer"><span>Up to 300 characters. Avoid sharing identifying personal details.</span><button class="button button-light" type="submit">Find Islamic Evidence <span aria-hidden="true">→</span></button></div>
         </form>
@@ -86,12 +86,13 @@
           <button type="button" data-prompt="What does the Quran say about kindness to parents?">Kindness to parents</button>
         </div>
         <section id="evidence-results" class="evidence-results" aria-live="polite" aria-busy="false"></section>
-        <aside class="research-limit"><strong>What this search can and cannot do</strong><p>Quran search matches terms in the published English translation and verifies returned source text. Hadith search uses the collection JSON files supplied with this project and preserves their source references; it is keyword search, not an AI fatwa service or a complete semantic search. Review source attribution and redistribution rights before publishing these datasets.</p></aside>
+        <aside class="research-limit"><strong>What this search can and cannot do</strong><p>Quran search matches terms in the published English translation and verifies returned source text. Hadith search queries the selected Supabase collections and preserves their source references; it is keyword search, not an AI fatwa service or a complete semantic search. Review source attribution and redistribution rights before publishing these texts.</p></aside>
       </section>
 
       <section id="page-quran" class="page content-page" aria-labelledby="quran-title">
         <div class="page-heading"><p class="eyebrow"><span></span> THE QURAN</p><h1 id="quran-title">Read in context.</h1><p>Browse all 114 Surahs. Arabic text and translations are loaded from AlQuran Cloud when requested, with the edition identified on the page.</p></div>
         <div id="quran-list-view">
+          <button class="button button-outline quran-mushaf-entry" type="button" data-open-mushaf>Read the full Quran · 15-line pages</button>
           <label class="filter-search"><span aria-hidden="true">⌕</span><input id="surah-filter" type="search" placeholder="Find a Surah by name or number" autocomplete="off"><span id="surah-total" class="filter-count"></span></label>
           <div id="surah-list" class="surah-grid" aria-live="polite"><p class="loading-note">Loading Surah index from the Quran source…</p></div>
         </div>
@@ -100,9 +101,9 @@
       </section>
 
       <section id="page-hadith" class="page content-page" aria-labelledby="hadith-title">
-        <div class="page-heading"><p class="eyebrow"><span></span> HADITH LIBRARY</p><h1 id="hadith-title">Kutub Al Sittah</h1><p>Browse the six supplied collection files by book and chapter. Each narration keeps the file's own reference, in-book numbering and grading as supplied; numbering is not interchangeable between editions.</p></div>
+        <div class="page-heading"><p class="eyebrow"><span></span> HADITH LIBRARY</p><h1 id="hadith-title">Kutub Al Sittah</h1><p>Browse the six collections from Supabase by chapter. Each narration retains its source reference, in-book numbering and grading where available; numbering is not interchangeable between editions.</p></div>
         <div id="hadith-collections" class="collection-grid"></div>
-        <div class="availability-panel"><span class="availability-symbol" aria-hidden="true">i</span><div><strong>Source and grading notes</strong><p>The supplied files contain Sunnah.com reference URLs and English/Arabic text. Grading is shown only where a file provides it, with the stated grading source. Narrator and Urdu translation fields are not supplied separately. The files do not include an explicit redistribution licence; confirm translation and source rights before public deployment.</p><a href="https://sunnah.com/" target="_blank" rel="noopener noreferrer">Visit Sunnah.com <span aria-hidden="true">↗</span></a></div></div>
+        <div class="availability-panel"><span class="availability-symbol" aria-hidden="true">i</span><div><strong>Source and grading notes</strong><p>Hadith records are read directly from the configured Supabase database. Arabic and English text, source references and grading are shown as stored in each record. Narrator and Urdu translation fields are not supplied separately. Confirm the rights and provenance of each text edition before public deployment.</p><a href="https://sunnah.com/" target="_blank" rel="noopener noreferrer">Visit Sunnah.com <span aria-hidden="true">↗</span></a></div></div>
       </section>
 
       <section id="page-profile" class="page content-page" aria-labelledby="profile-title">
@@ -116,7 +117,7 @@
         <div class="page-heading"><p class="eyebrow"><span></span> PURPOSE &amp; SOURCES</p><h1 id="about-title">Learn with care.</h1><p>MISHYARA is an educational gateway to traceable Islamic source material. Authenticity, provenance and honest limits matter more than sounding certain.</p></div>
         <div class="about-grid">
           <article class="about-card"><span class="card-index">01 / SOURCE FIRST</span><h2>References before explanations.</h2><p>Quran search results are retrieved from a published translation and cross-checked against the source API's Surah response. This app does not generate verse text or fabricate citations.</p></article>
-          <article class="about-card"><span class="card-index">02 / HONEST LIMITS</span><h2>Use the supplied Hadith corpus carefully.</h2><p>The six local collection files preserve source references and show grading only when included. The files do not state a redistribution licence; confirm text and translation rights before public deployment. Narrator details are not stored in a separate field.</p></article>
+          <article class="about-card"><span class="card-index">02 / HONEST LIMITS</span><h2>Use the Hadith records carefully.</h2><p>The six Supabase collections preserve source references and show grading only when included. Confirm the rights and provenance of their texts before public redistribution. Narrator details are not stored in a separate field.</p></article>
           <article class="about-card"><span class="card-index">03 / EDUCATIONAL, NOT A FATWA</span><h2>Seek qualified guidance.</h2><p>Search relevance is not a religious ruling. MISHYARA does not issue fatwas, assert scholarly consensus, or substitute for a qualified scholar—especially for personal, complex or urgent matters.</p></article>
           <article class="about-card"><span class="card-index">04 / PRIVACY &amp; ATTRIBUTION</span><h2>Keep your question private.</h2><p>Quran search terms are sent to the Quran data provider; Hadith search runs locally over selected files. Do not include names or sensitive details. Bookmarks are stored on this device and synced to Supabase only when you sign in. Review provider terms and translation rights before caching or redistribution.</p><a href="https://alquran.cloud/" target="_blank" rel="noopener noreferrer">AlQuran Cloud API <span aria-hidden="true">↗</span></a></article>
         </div>
@@ -125,6 +126,6 @@
 
     <footer class="site-footer"><a class="wordmark footer-wordmark" href="#home"><img class="wordmark-logo" src="logo.png" alt=""><span>MISHYARA</span></a><span>Learn. Explore. Reflect.</span><a href="#about">Sources &amp; limitations</a><span class="footer-note">An educational research platform—not a fatwa service.</span></footer>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script type="module" src="assets/app.bundle.js"></script>
+    <script type="module" src="assets/app.bundle.js?v=profile-username-20261226"></script>
   </body>
 </html>

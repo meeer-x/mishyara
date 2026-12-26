@@ -1,4 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
+import { getSupabaseClient } from "./supabase-client.js";
 
 const BOOKMARK_KEY = "mishyara.bookmarks.v1";
 const listeners = new Set();
@@ -131,31 +131,7 @@ export async function initializeAccount() {
   if (initialization) return initialization;
   initialization = (async () => {
     try {
-      const response = await fetch("/.netlify/functions/auth-config", { cache: "no-store" });
-      const config = await response.json();
-      if (!response.ok) {
-        accountState = {
-          status: response.status === 503 ? "unconfigured" : "unavailable",
-          configured: false,
-          user: null,
-          recovery: false,
-          syncing: false,
-          error: config.error || "Authentication configuration is unavailable."
-        };
-        emit();
-        return getAccountState();
-      }
-      if (typeof config.url !== "string" || typeof config.publishableKey !== "string") {
-        throw new Error("Authentication configuration is incomplete.");
-      }
-
-      client = createClient(config.url, config.publishableKey, {
-        auth: {
-          autoRefreshToken: true,
-          persistSession: true,
-          detectSessionInUrl: true
-        }
-      });
+      client = await getSupabaseClient();
       accountState = {
         ...accountState,
         status: "loading",
@@ -200,7 +176,7 @@ export async function initializeAccount() {
     } catch (error) {
       console.error("Could not initialize Supabase authentication.", error);
       accountState = {
-        status: "unavailable",
+        status: error.status === 503 ? "unconfigured" : "unavailable",
         configured: false,
         user: null,
         syncing: false,
@@ -218,6 +194,13 @@ function requireClient() {
   return client;
 }
 
+export function validateUsername(value) {
+  const username = String(value ?? "").trim();
+  return /^[a-zA-Z0-9_]{3,24}$/.test(username)
+    ? username
+    : null;
+}
+
 export async function signIn(email, password) {
   const authClient = requireClient();
   const { error } = await authClient.auth.signInWithPassword({ email, password });
@@ -225,16 +208,32 @@ export async function signIn(email, password) {
   await syncSavedReferences();
 }
 
-export async function signUp(email, password) {
+export async function signUp(email, password, username) {
   const authClient = requireClient();
+  const validUsername = validateUsername(username);
+  if (!validUsername) throw new Error("Username must be 3–24 characters using only letters, numbers, and underscores.");
   const { data, error } = await authClient.auth.signUp({
     email,
     password,
-    options: { emailRedirectTo: location.origin }
+    options: {
+      data: { username: validUsername },
+      emailRedirectTo: location.origin
+    }
   });
   if (error) throw error;
   if (data.session) await syncSavedReferences();
   return Boolean(data.session);
+}
+
+export async function updateUsername(username) {
+  const authClient = requireClient();
+  const validUsername = validateUsername(username);
+  if (!validUsername) throw new Error("Username must be 3–24 characters using only letters, numbers, and underscores.");
+  const { data, error } = await authClient.auth.updateUser({
+    data: { ...accountState.user?.user_metadata, username: validUsername }
+  });
+  if (error) throw error;
+  if (data.user) setAccountState({ user: data.user });
 }
 
 export async function sendPasswordReset(email) {

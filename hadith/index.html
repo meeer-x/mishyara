@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#080808">
-    <meta name="description" content="Browse source-linked Hadith collections, book numbers, chapter titles and supplied narrations.">
+    <meta name="description" content="Browse source-linked Hadith collections and narrations from the MISHYARA Supabase database.">
     <title>Hadith Library — MISHYARA</title>
     <link rel="icon" href="../logo.png" type="image/png">
     <link rel="stylesheet" href="../styles.css">
@@ -19,13 +19,13 @@
       </nav>
     </header>
     <main id="main-content" class="content-page">
-      <div class="page-heading"><p class="eyebrow"><span></span> HADITH LIBRARY</p><h1>Read the source records.</h1><p>Choose a collection, then browse its named books and the chapter titles present in the supplied file. Each record keeps its own source link and numbering; check the publisher for edition differences.</p></div>
+      <div class="page-heading"><p class="eyebrow"><span></span> HADITH LIBRARY</p><h1>Read the source records.</h1><p>Choose a collection, then browse its chapters and narrations from the MISHYARA Supabase database. Each record keeps its source link and numbering; check the publisher for edition differences.</p></div>
       <div id="hadith-collection-list" class="collection-grid" aria-live="polite"><div class="loading-panel"><span class="spinner"></span><span>Loading collection metadata…</span></div></div>
       <section id="hadith-browser" class="hadith-browser" hidden></section>
-      <aside class="availability-panel"><span class="availability-symbol" aria-hidden="true">i</span><div><strong>Data and rights note</strong><p>Book titles follow Sunnah.com collection labels and link to the corresponding source pages. The local Hadith files retain Sunnah.com reference URLs but do not state a redistribution licence; verify rights for the Arabic and English texts before public deployment. Separate narrator fields and Urdu translations are not provided by these files.</p><a href="https://sunnah.com/" target="_blank" rel="noopener noreferrer">Visit Sunnah.com <span aria-hidden="true">↗</span></a></div></aside>
+      <aside class="availability-panel"><span class="availability-symbol" aria-hidden="true">i</span><div><strong>Data and rights note</strong><p>Hadith records are read directly from the configured Supabase project. Arabic and English text, source references and grading are displayed as stored in the database; verify the text rights and provenance before redistribution. Separate narrator and Urdu-translation fields are not available.</p><a href="https://sunnah.com/" target="_blank" rel="noopener noreferrer">Visit Sunnah.com <span aria-hidden="true">↗</span></a></div></aside>
     </main>
     <footer class="site-footer"><a class="wordmark footer-wordmark" href="../#home"><img class="wordmark-logo" src="../logo.png" alt=""><span>MISHYARA</span></a><span>Learn. Explore. Reflect.</span><a href="../#about">Sources &amp; limitations</a><span class="footer-note">An educational research platform—not a fatwa service.</span></footer>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script type="module" src="../assets/hadith-library.bundle.js"></script>
+    <script type="module" src="../assets/hadith-library.bundle.js?v=supabase-hadith-20261226"></script>
   </body>
 </html>

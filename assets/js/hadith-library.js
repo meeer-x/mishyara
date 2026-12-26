@@ -1,4 +1,11 @@
-import { getHadithBookInfo, loadHadithCollection } from "./hadith-data.js";
+import {
+  fetchHadithChapters,
+  getHadithBookInfo,
+  getHadithCollections,
+  loadHadithChapterPage,
+  loadHadithRecord,
+  searchHadithCollections
+} from "./hadith-data.js";
 import { getSavedReferences, initializeAccount, toggleSavedReference } from "./account.js";
 
 const list = document.querySelector("#hadith-collection-list");
@@ -10,11 +17,16 @@ let bookTitleError = "";
 const dataCache = new Map();
 let toastTimer;
 let collectionLoadSequence = 0;
+let searchTimer;
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (character) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[character]);
+}
+
+function requiredText(value) {
+  return typeof value === "string" ? value.trim() : "";
 }
 
 function currentRoute() {
@@ -41,8 +53,8 @@ function renderCollectionCards() {
       <h2>${escapeHtml(collection.name)}</h2>
       <p class="collection-compiler">${escapeHtml(collection.compiler)}</p>
       <p>${escapeHtml(collection.description)}</p>
-      <div class="collection-unavailable">${Number(collection.entryCount).toLocaleString()} supplied rows · ${Number(collection.bookCount).toLocaleString()} book numbers represented</div>
-      <button class="text-link" type="button" data-open-collection="${escapeHtml(collection.id)}">Browse books <span aria-hidden="true">→</span></button>
+      <div class="collection-unavailable">${Number(collection.entryCount).toLocaleString()} database records</div>
+      <button class="text-link" type="button" data-open-collection="${escapeHtml(collection.id)}">Browse chapters <span aria-hidden="true">→</span></button>
       <a class="text-link publisher-link" href="${escapeHtml(collection.url)}" target="_blank" rel="noopener noreferrer">Open publisher's collection ↗</a>
     </article>`).join("");
 }
@@ -57,7 +69,7 @@ function bookInfo(record) {
 
 function renderRecord(record, options = {}) {
   const saved = getSavedReferences().some((item) => item.id === `hadith:${record.id}`);
-  const book = bookInfo(record);
+  const book = record.bookNumber ? bookInfo(record) : null;
   const arabic = record.arabicText
     ? `<p class="hadith-arabic" lang="ar" dir="rtl">${escapeHtml(record.arabicText)}</p>`
     : '<p class="hadith-text-unavailable">Arabic text is not included in this supplied record.</p>';
@@ -70,9 +82,9 @@ function renderRecord(record, options = {}) {
   const chapter = record.chapterTitle ? `<p class="hadith-chapter">${escapeHtml(record.chapterTitle)}</p>` : "";
   return `<article class="hadith-card" id="hadith-record-${record.rowIndex}">
     <div class="ayah-card-top"><span class="ayah-reference">HADITH · ${escapeHtml(record.collectionName)} ${escapeHtml(record.referenceNumber)}</span><button class="bookmark-button${saved ? " is-saved" : ""}" type="button" data-bookmark-id="${escapeHtml(record.id)}" data-bookmark-label="${escapeHtml(referenceLabel(record))}" data-source-url="${escapeHtml(record.sourceUrl)}" aria-pressed="${saved}">${saved ? "Saved" : "Save reference"}</button></div>
-    <p class="hadith-numbering">${escapeHtml(record.inBookReference)} · ${escapeHtml(book.title)} · Sunnah.com source numbering</p>
+    <p class="hadith-numbering">${escapeHtml(record.inBookReference)}${book ? ` · ${escapeHtml(book.title)}` : ""} · Sunnah.com source numbering</p>
     ${chapter}${arabic}${english}${grading}
-    <div class="ayah-actions"><button type="button" data-copy-reference="${escapeHtml(referenceLabel(record))}">Copy reference</button><button type="button" data-share-url="${escapeHtml(record.sourceUrl)}">Share</button><a href="${escapeHtml(record.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open original source ↗</a>${options.fullDetails ? "" : `<a class="text-link-button" data-browser-route href="?collection=${encodeURIComponent(record.collectionId)}&amp;row=${record.rowIndex}">Open full details</a>`}</div>
+    <div class="ayah-actions"><button type="button" data-copy-reference="${escapeHtml(referenceLabel(record))}">Copy reference</button><button type="button" data-share-url="${escapeHtml(record.sourceUrl)}">Share</button><a href="${escapeHtml(record.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open original source ↗</a>${options.fullDetails ? "" : `<a class="text-link-button" data-browser-route href="?collection=${encodeURIComponent(record.collectionId)}&amp;chapter=${record.chapterId || ""}&amp;row=${record.rowIndex}">Open full details</a>`}</div>
   </article>`;
 }
 
@@ -86,99 +98,80 @@ function refreshBookmarks() {
   });
 }
 
-function renderBookCards(data) {
-  const bookNumbers = [...new Set(data.records.map((record) => record.bookNumber))].sort((a, b) => a - b);
-  return `<div class="hadith-book-grid">${bookNumbers.map((number) => {
-    const bookRecords = data.records.filter((record) => record.bookNumber === number);
-    const chapterCount = new Set(bookRecords.map((record) => record.chapterTitle).filter(Boolean)).size;
-    const book = getHadithBookInfo(bookTitleCatalog, data.collection.id, number);
-    const arabic = book.titleArabic ? `<p class="hadith-book-arabic" lang="ar" dir="rtl">${escapeHtml(book.titleArabic)}</p>` : "";
-    const sourceLink = book.sourceUrl ? `<a class="hadith-book-source" href="${escapeHtml(book.sourceUrl)}" target="_blank" rel="noopener noreferrer">Sunnah.com source ↗</a>` : "";
-    return `<article class="hadith-book-card"><span class="card-index">BOOK ${number}</span><h3>${escapeHtml(book.title)}</h3>${arabic}<p>${bookRecords.length.toLocaleString()} supplied records · ${chapterCount} chapter titles</p><div class="hadith-book-actions"><button type="button" data-open-book="${number}">Browse records →</button>${sourceLink}</div></article>`;
+function renderChapterCards(chapters) {
+  if (!chapters.length) return '<div class="empty-state"><h2>No chapters are available</h2><p>This collection has no readable chapters in Supabase.</p></div>';
+  return `<div class="hadith-chapter-grid">${chapters.map((chapter) => {
+    const title = requiredText(chapter.title_english).replace(/^Chapter:\s*/i, "") || `Chapter ${chapter.chapter_number}`;
+    const arabic = chapter.title_arabic
+      ? `<p class="hadith-book-arabic" lang="ar" dir="rtl">${escapeHtml(chapter.title_arabic)}</p>`
+      : "";
+    return `<button class="hadith-chapter-card" type="button" data-open-chapter="${chapter.id}"><span class="card-index">CHAPTER ${chapter.chapter_number}</span><h3>${escapeHtml(title)}</h3>${arabic}<span class="card-link">Open narrations →</span></button>`;
   }).join("")}</div>`;
 }
 
-function groupChapters(records) {
-  const chapters = new Map();
-  for (const record of records) {
-    const title = record.chapterTitle || "Chapter title not supplied";
-    if (!chapters.has(title)) chapters.set(title, []);
-    chapters.get(title).push(record);
-  }
-  return [...chapters.entries()];
+function renderCollectionView(data, route, searchResults = null) {
+  const query = route.get("q") || "";
+  const hasQuery = Boolean(query);
+  const resultRows = searchResults?.results || [];
+  return `<div class="hadith-subheading"><button class="back-link" type="button" data-back-collections>← All collections</button><div><p class="eyebrow"><span></span> ${data.collection.entryCount.toLocaleString()} DATABASE RECORDS</p><h3>${escapeHtml(data.collection.name)}</h3><p>Browse chapters or search this collection.</p></div></div>
+    <label class="hadith-book-search">Search this collection<input id="hadith-book-search" type="search" value="${escapeHtml(query)}" placeholder="Search text, chapter or reference"></label>
+    ${hasQuery
+      ? `<p class="hadith-result-count">${resultRows.length} matching records shown${searchResults?.results.length === 12 ? " · top results" : ""}</p><div class="hadith-results-list">${resultRows.map((item) => renderRecord(item.record)).join("") || '<div class="empty-state"><p>No records matched this search.</p></div>'}</div>`
+      : `<p class="hadith-library-note">Choose a chapter to load its narrations directly from Supabase.</p>${renderChapterCards(data.chapters)}`}`;
 }
 
-function renderChapterCards(records) {
-  return `<div class="hadith-chapter-grid">${groupChapters(records).map(([title, chapterRecords]) =>
-    `<button class="hadith-chapter-card" type="button" data-open-chapter="${escapeHtml(title)}"><span class="card-index">CHAPTER · ${chapterRecords.length} RECORDS</span><h3>${escapeHtml(title)}</h3><span class="card-link">Open narrations →</span></button>`
-  ).join("")}</div>`;
+function renderChapterView(data, chapter, pageData, page) {
+  const pageCount = Math.max(1, Math.ceil(pageData.rowCount / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount - 1);
+  const title = requiredText(chapter.title_english).replace(/^Chapter:\s*/i, "") || `Chapter ${chapter.chapter_number}`;
+  return `<div class="hadith-subheading"><button class="back-link" type="button" data-back-chapters>← All chapters</button><div><p class="eyebrow"><span></span> CHAPTER ${chapter.chapter_number} · ${pageData.rowCount.toLocaleString()} RECORDS</p><h3>${escapeHtml(title)}</h3>${chapter.title_arabic ? `<p class="hadith-book-arabic" lang="ar" dir="rtl">${escapeHtml(chapter.title_arabic)}</p>` : ""}</div></div>
+    <div class="hadith-results-list">${pageData.records.map((record) => renderRecord(record)).join("") || '<div class="empty-state"><p>No narrations are available in this chapter.</p></div>'}</div>
+    ${pageData.skippedCount ? `<p class="hadith-library-note">${pageData.skippedCount} source records were excluded because their references did not match the selected collection.</p>` : ""}
+    <div class="pagination"><button type="button" data-change-page="${currentPage - 1}" ${currentPage === 0 ? "disabled" : ""}>← Previous</button><span>${pageData.rowCount ? `Records ${currentPage * PAGE_SIZE + 1}–${Math.min((currentPage + 1) * PAGE_SIZE, pageData.rowCount)} of ${pageData.rowCount}` : "No records in this chapter"}</span><button type="button" data-change-page="${currentPage + 1}" ${currentPage >= pageCount - 1 ? "disabled" : ""}>Next →</button></div>`;
 }
 
-function renderBookView(data, route) {
-  const bookNumber = Number(route.get("book"));
-  const book = getHadithBookInfo(bookTitleCatalog, data.collection.id, bookNumber);
-  const records = data.records.filter((record) => record.bookNumber === bookNumber);
-  if (!records.length) return '<div class="empty-state"><h2>Book number not found</h2><p>This number is not represented in the supplied collection file.</p></div>';
-  const query = (route.get("q") || "").normalize("NFKC").toLocaleLowerCase().trim();
-  const matches = query ? records.filter((record) =>
-    `${record.referenceNumber} ${record.inBookReference} ${record.chapterTitle} ${record.englishTranslation}`
-      .normalize("NFKC").toLocaleLowerCase().includes(query)
-  ) : [];
-  return `<div class="hadith-subheading"><button class="back-link" type="button" data-back-books>← All books</button><div><p class="eyebrow"><span></span> BOOK ${bookNumber}</p><h3>${escapeHtml(book.title)}</h3>${book.titleArabic ? `<p class="hadith-book-arabic" lang="ar" dir="rtl">${escapeHtml(book.titleArabic)}</p>` : ""}${book.sourceUrl ? `<a class="hadith-book-source" href="${escapeHtml(book.sourceUrl)}" target="_blank" rel="noopener noreferrer">Sunnah.com source ↗</a>` : ""}<p>Browse chapter titles</p></div></div>
-    <label class="hadith-book-search">Search within ${escapeHtml(book.title)}<input id="hadith-book-search" type="search" value="${escapeHtml(query)}" placeholder="Search supplied text, chapter or reference"></label>
-    <p class="hadith-result-count" ${query ? "" : "hidden"}>${matches.length} matching records in this book</p>
-    <div class="hadith-results-list">${query ? matches.slice(0, 20).map(renderRecord).join("") || '<div class="empty-state"><p>No records matched this term in the selected book.</p></div>' : ""}</div>
-    <div class="hadith-chapter-cards" ${query ? "hidden" : ""}>${renderChapterCards(records)}</div>
-    <p class="hadith-library-note">Chapter-title groupings are taken from the supplied Hadith records. The book title follows the linked Sunnah.com collection page.</p>`;
-}
-
-function renderChapterView(data, route) {
-  const bookNumber = Number(route.get("book"));
-  const book = getHadithBookInfo(bookTitleCatalog, data.collection.id, bookNumber);
-  const chapterTitle = route.get("chapter");
-  const records = data.records.filter((record) => record.bookNumber === bookNumber && (record.chapterTitle || "Chapter title not supplied") === chapterTitle);
-  if (!records.length) return '<div class="empty-state"><h2>Chapter not found</h2><p>This chapter title is not present under the selected book in the supplied file.</p></div>';
-  const pageCount = Math.max(1, Math.ceil(records.length / PAGE_SIZE));
-  const page = Math.min(Math.max(0, Number(route.get("page")) || 0), pageCount - 1);
-  const visible = records.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
-  return `<div class="hadith-subheading"><button class="back-link" type="button" data-back-book>← ${escapeHtml(book.title)}</button><div><p class="eyebrow"><span></span> CHAPTER · ${records.length} RECORDS</p><h3>${escapeHtml(chapterTitle)}</h3></div></div>
-    <div class="hadith-results-list">${visible.map(renderRecord).join("")}</div>
-    <div class="pagination"><button type="button" data-change-page="${page - 1}" ${page === 0 ? "disabled" : ""}>← Previous</button><span>Records ${page * PAGE_SIZE + 1}–${Math.min((page + 1) * PAGE_SIZE, records.length)} of ${records.length}</span><button type="button" data-change-page="${page + 1}" ${page >= pageCount - 1 ? "disabled" : ""}>Next →</button></div>`;
-}
-
-function renderSingleRecord(data, route) {
-  const rowIndex = Number(route.get("row"));
-  const index = data.records.findIndex((record) => record.rowIndex === rowIndex);
-  if (index < 0) return '<div class="empty-state"><h2>Record not available</h2><p>This row could not be verified in the selected source file.</p></div>';
-  const record = data.records[index];
-  const previous = data.records[index - 1];
-  const next = data.records[index + 1];
-  const chapterRoute = `?collection=${encodeURIComponent(record.collectionId)}&amp;book=${record.bookNumber}&amp;chapter=${encodeURIComponent(record.chapterTitle || "Chapter title not supplied")}`;
+function renderSingleRecord(record) {
+  if (!record) return '<div class="empty-state"><h2>Record not available</h2><p>This record could not be verified in the selected Supabase collection.</p></div>';
+  const chapterRoute = `?collection=${encodeURIComponent(record.collectionId)}&amp;chapter=${record.chapterId || ""}`;
   return `<div class="hadith-subheading"><a class="back-link" data-browser-route href="${chapterRoute}">← Back to chapter</a><div><p class="eyebrow"><span></span> FULL SOURCE RECORD</p><h3>${escapeHtml(referenceLabel(record))}</h3></div></div>
-    <div class="hadith-results-list">${renderRecord(record, { fullDetails: true })}</div>
-    <div class="hadith-record-navigation"><a class="button button-outline${previous ? "" : " is-disabled"}" ${previous ? `data-browser-route href="?collection=${encodeURIComponent(record.collectionId)}&amp;row=${previous.rowIndex}"` : 'aria-disabled="true"'}>← Previous Hadith</a><span>${index + 1} / ${data.records.length} supplied rows</span><a class="button button-outline${next ? "" : " is-disabled"}" ${next ? `data-browser-route href="?collection=${encodeURIComponent(record.collectionId)}&amp;row=${next.rowIndex}"` : 'aria-disabled="true"'}>Next Hadith →</a></div>`;
+    <div class="hadith-results-list">${renderRecord(record, { fullDetails: true })}</div>`;
 }
 
-function renderBrowser(data, route) {
+async function renderBrowser(data, route) {
   const collection = data.collection;
-  const booksCount = new Set(data.records.map((record) => record.bookNumber)).size;
-  const bookNumber = route.get("book");
-  const chapter = route.get("chapter");
-  const row = route.get("row");
+  const chapterId = Number(route.get("chapter"));
+  const rowId = route.get("row");
   let content;
-  if (row !== null) content = renderSingleRecord(data, route);
-  else if (chapter !== null && bookNumber !== null) content = renderChapterView(data, route);
-  else if (bookNumber !== null) content = renderBookView(data, route);
-  else content = `<p class="hadith-library-note">Select a named book to browse its supplied chapter titles. ${bookTitleError ? `Book-title metadata could not be loaded: ${escapeHtml(bookTitleError)}` : "Book titles and source links follow Sunnah.com."} ${data.skippedCount ? `${data.skippedCount} malformed rows were excluded.` : ""}</p>${renderBookCards(data)}`;
+  if (rowId !== null) {
+    content = renderSingleRecord(await loadHadithRecord(collection, Number(rowId)));
+  } else if (route.get("chapter") !== null) {
+    const chapter = data.chapters.find((item) => item.id === chapterId);
+    if (!chapter) {
+      content = '<div class="empty-state"><h2>Chapter not available</h2><p>This chapter could not be found in the selected Supabase collection.</p></div>';
+    } else {
+      const requestedPage = Math.max(0, Number(route.get("page")) || 0);
+      const pageData = await loadHadithChapterPage(collection, chapter.id, requestedPage, PAGE_SIZE);
+      const lastPage = Math.max(0, Math.ceil(pageData.rowCount / PAGE_SIZE) - 1);
+      const page = Math.min(requestedPage, lastPage);
+      const actualPageData = page === requestedPage
+        ? pageData
+        : await loadHadithChapterPage(collection, chapter.id, page, PAGE_SIZE);
+      content = renderChapterView(data, chapter, actualPageData, page);
+    }
+  } else if (route.get("q")) {
+    content = renderCollectionView(data, route, await searchHadithCollections([collection], [route.get("q")]));
+  } else {
+    content = renderCollectionView(data, route);
+  }
   browser.innerHTML = `
     <div class="reader-heading hadith-reader-heading">
       <button class="back-link" type="button" data-back-collections>← All collections</button>
-      <div class="reader-title"><p class="eyebrow"><span></span> ${data.rowCount.toLocaleString()} SUPPLIED ROWS</p><h2>${escapeHtml(collection.name)}</h2><p class="reader-arabic-name" lang="ar" dir="rtl">${escapeHtml(collection.arabicName)}</p></div>
-      <span class="reader-navigation">${booksCount} book numbers represented</span>
+      <div class="reader-title"><p class="eyebrow"><span></span> ${collection.entryCount.toLocaleString()} DATABASE RECORDS</p><h2>${escapeHtml(collection.name)}</h2><p class="reader-arabic-name" lang="ar" dir="rtl">${escapeHtml(collection.arabicName)}</p></div>
+      <span class="reader-navigation">${data.chapters.length} chapters</span>
     </div>
-    <p class="hadith-library-note">Compiled by ${escapeHtml(collection.compiler)}. Numbering comes from the Sunnah.com source references; in-book numbering is shown separately. Verify edition differences at the source.</p>
+    <p class="hadith-library-note">Compiled by ${escapeHtml(collection.compiler)}. Text, grading and numbering are read from Supabase. Verify edition differences at the linked source.</p>
     ${content}
-    <p class="reader-source">Book titles are attributed to Sunnah.com and link to its collection pages. Attribution and source record are preserved per narration. The supplied files do not state redistribution rights for the Arabic or English texts.</p>`;
+    <p class="reader-source">Records are loaded on demand from the MISHYARA Supabase database. Sunnah.com source references are preserved for verification.</p>`;
 }
 
 function toast(message) {
@@ -218,15 +211,17 @@ async function loadCollection(collection) {
   const sequence = ++collectionLoadSequence;
   browser.hidden = false;
   list.hidden = true;
-  browser.innerHTML = '<div class="loading-panel" role="status"><span class="spinner"></span><span>Loading supplied collection file…</span></div>';
+  browser.innerHTML = '<div class="loading-panel" role="status"><span class="spinner"></span><span>Loading chapters from Supabase…</span></div>';
   try {
     let data = dataCache.get(collection.id);
     if (!data) {
-      data = await loadHadithCollection(collection, { dataBase: "../data/" });
+      data = { collection, chapters: await fetchHadithChapters(collection) };
       dataCache.set(collection.id, data);
     }
     if (sequence !== collectionLoadSequence || currentRoute().get("collection") !== collection.id) return;
-    renderBrowser(data, currentRoute());
+    browser.innerHTML = '<div class="loading-panel" role="status"><span class="spinner"></span><span>Loading Supabase records…</span></div>';
+    await renderBrowser(data, currentRoute());
+    if (sequence !== collectionLoadSequence || currentRoute().get("collection") !== collection.id) return;
     if (currentRoute().has("row")) requestAnimationFrame(() => document.querySelector(".hadith-card")?.scrollIntoView({ behavior: "smooth", block: "center" }));
   } catch (error) {
     if (sequence !== collectionLoadSequence || currentRoute().get("collection") !== collection.id) return;
@@ -258,7 +253,7 @@ async function start() {
     if (!response.ok) throw new Error(`Source metadata request failed (${response.status}).`);
     const metadata = await response.json();
     if (!Array.isArray(metadata.hadith?.collections)) throw new Error("Hadith collection metadata is missing.");
-    collections = metadata.hadith.collections;
+    collections = await getHadithCollections(metadata.hadith.collections);
     if (titleResult.loadError) {
       bookTitleError = titleResult.loadError.message;
       console.error("Could not load Hadith book titles.", titleResult.loadError);
@@ -280,15 +275,11 @@ document.addEventListener("click", async (event) => {
   if (!target) return;
   if (target.matches("[data-open-collection]")) {
     navigate({ collection: target.dataset.openCollection, book: null, chapter: null, row: null, page: null, q: null });
-  } else if (target.matches("[data-open-book]")) {
-    navigate({ book: target.dataset.openBook, chapter: null, row: null, page: null, q: null });
   } else if (target.matches("[data-open-chapter]")) {
     navigate({ chapter: target.dataset.openChapter, row: null, page: null, q: null });
   } else if (target.matches("[data-back-collections]")) {
     navigate({ collection: null, book: null, chapter: null, row: null, page: null, q: null });
-  } else if (target.matches("[data-back-books]")) {
-    navigate({ book: null, chapter: null, row: null, page: null, q: null });
-  } else if (target.matches("[data-back-book]")) {
+  } else if (target.matches("[data-back-chapters]")) {
     navigate({ chapter: null, row: null, page: null, q: null });
   } else if (target.matches("[data-change-page]")) {
     navigate({ page: target.dataset.changePage });
@@ -331,29 +322,19 @@ document.addEventListener("input", (event) => {
   if (!event.target.matches("#hadith-book-search")) return;
   const route = currentRoute();
   const collection = collections.find((item) => item.id === route.get("collection"));
-  const data = collection && dataCache.get(collection.id);
-  if (!data) return;
-  const query = event.target.value.trim();
-  if (query) route.set("q", query);
-  else route.delete("q");
-  const routeQuery = route.toString();
-  history.replaceState(null, "", `${location.pathname}${routeQuery ? `?${routeQuery}` : ""}`);
-  const bookNumber = Number(route.get("book"));
-  const records = data.records.filter((record) => record.bookNumber === bookNumber);
-  const normalizedQuery = query.normalize("NFKC").toLocaleLowerCase();
-  const matches = normalizedQuery ? records.filter((record) =>
-    `${record.referenceNumber} ${record.inBookReference} ${record.chapterTitle} ${record.englishTranslation}`
-      .normalize("NFKC").toLocaleLowerCase().includes(normalizedQuery)
-  ) : [];
-  const resultContainer = browser.querySelector(".hadith-results-list");
-  const chaptersContainer = browser.querySelector(".hadith-chapter-cards");
-  if (chaptersContainer) chaptersContainer.hidden = Boolean(normalizedQuery);
-  const resultCount = browser.querySelector(".hadith-result-count");
-  if (resultCount) resultCount.hidden = !normalizedQuery;
-  if (resultContainer) resultContainer.innerHTML = normalizedQuery
-    ? matches.slice(0, 20).map(renderRecord).join("") || '<div class="empty-state"><p>No records matched this term in the selected book.</p></div>'
-    : "";
-  if (resultCount) resultCount.textContent = `${matches.length} matching records in this book`;
+  if (!collection) return;
+  const query = event.target.value.trim().slice(0, 100);
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    if (query) route.set("q", query);
+    else route.delete("q");
+    route.delete("chapter");
+    route.delete("row");
+    route.delete("page");
+    const routeQuery = route.toString();
+    history.replaceState(null, "", `${location.pathname}${routeQuery ? `?${routeQuery}` : ""}`);
+    loadCollection(collection);
+  }, 250);
 });
 
 window.addEventListener("mishyara:saved-references-changed", refreshBookmarks);

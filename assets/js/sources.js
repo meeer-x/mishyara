@@ -22,6 +22,14 @@ const TOPIC_TERMS = [
 ];
 const surahCache = new Map();
 const SURAH_VERIFICATION_CONCURRENCY = 2;
+let fullQuranArabicPromise;
+
+function removeNonAyahBasmala(text, surahNumber) {
+  if (surahNumber === 1 || surahNumber === 9) return text;
+  const prefix = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
+  const sourceText = String(text).replace(/^\uFEFF/u, "").trimStart();
+  return sourceText.startsWith(prefix) ? sourceText.slice(prefix.length).trimStart() : sourceText;
+}
 
 export async function fetchJson(url, options = {}) {
   const { timeout = 12000, ...requestOptions } = options;
@@ -108,7 +116,8 @@ export async function fetchSurah(number) {
     return {
       number: ayah.number,
       numberInSurah: ayah.numberInSurah,
-      arabic: ayah.text,
+      page: ayah.page,
+      arabic: removeNonAyahBasmala(ayah.text, number),
       english: englishAyah.text,
       urdu: urduAyah.text,
       surah: {
@@ -121,6 +130,57 @@ export async function fetchSurah(number) {
   });
   surahCache.set(number, verses);
   return verses;
+}
+
+export async function fetchFullQuranArabic() {
+  if (!fullQuranArabicPromise) {
+    fullQuranArabicPromise = (async () => {
+      const [data, surahMetadata] = await Promise.all([
+        fetchJson(`${QURAN_API}/quran/quran-uthmani`, { timeout: 30000 }),
+        fetchSurahIndex()
+      ]);
+      if (!Array.isArray(data.surahs) || data.surahs.length !== 114 || surahMetadata.length !== 114) {
+        throw new Error("The Quran source did not return all 114 Surahs.");
+      }
+
+      let expectedNumber = 1;
+      const verses = [];
+      for (let surahIndex = 0; surahIndex < data.surahs.length; surahIndex += 1) {
+        const surah = data.surahs[surahIndex];
+        if (surah.number !== surahIndex + 1 || !Array.isArray(surah.ayahs) ||
+            surah.ayahs.length !== surahMetadata[surahIndex].numberOfAyahs) {
+          throw new Error("The Quran source returned an incomplete Surah.");
+        }
+        let expectedInSurah = 1;
+        for (const ayah of surah.ayahs) {
+          if (ayah.number !== expectedNumber || !Number.isInteger(ayah.numberInSurah) ||
+              ayah.numberInSurah !== expectedInSurah ||
+              typeof ayah.text !== "string" || !ayah.text.trim()) {
+            throw new Error("The Quran source returned incomplete or unordered verse text.");
+          }
+          verses.push({
+            number: ayah.number,
+            numberInSurah: ayah.numberInSurah,
+            arabic: removeNonAyahBasmala(ayah.text, surah.number),
+            surah: {
+              number: surah.number,
+              name: surah.name,
+              englishName: surah.englishName,
+              englishNameTranslation: surah.englishNameTranslation
+            }
+          });
+          expectedNumber += 1;
+          expectedInSurah += 1;
+        }
+      }
+      if (verses.length !== 6236) throw new Error("The Quran source returned an unexpected total verse count.");
+      return verses;
+    })().catch((error) => {
+      fullQuranArabicPromise = null;
+      throw error;
+    });
+  }
+  return fullQuranArabicPromise;
 }
 
 export function deriveSearchTerms(question) {

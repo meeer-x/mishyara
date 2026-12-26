@@ -9,8 +9,13 @@ const outputDirectory = join(projectRoot, "dist");
 await rm(outputDirectory, { recursive: true, force: true });
 await mkdir(outputDirectory, { recursive: true });
 
-for (const entry of ["index.html", "styles.css", "logo.png", "data", "assets/js", "basics", "hadith", "pillars", "schools"]) {
+for (const entry of ["index.html", "styles.css", "logo.png", "assets/js", "basics", "hadith", "pillars", "schools"]) {
   await cp(join(projectRoot, entry), join(outputDirectory, entry), { recursive: true });
+}
+
+await mkdir(join(outputDirectory, "data"), { recursive: true });
+for (const filename of ["hadith-books.json", "pillars.json", "schools.json", "sources.json"]) {
+  await cp(join(projectRoot, "data", filename), join(outputDirectory, "data", filename));
 }
 
 await mkdir(join(outputDirectory, "assets"), { recursive: true });

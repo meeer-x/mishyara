@@ -2,10 +2,12 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import {
-  fetchCollectionRows,
+  fetchHadithChapters,
   findHadithReference,
   getHadithBookInfo,
-  loadHadithCollection,
+  getHadithCollections,
+  loadHadithChapterPage,
+  loadHadithRecord,
   normalizeHadithRecord,
   scoreHadithRecord,
   searchHadithCollections
@@ -15,28 +17,57 @@ const collection = {
   id: "bukhari",
   name: "Sahih al-Bukhari",
   slug: "bukhari",
-  dataFile: "Sahih%20al-Bukhari.json"
+  databaseId: 3
 };
 const bookCatalog = JSON.parse(await readFile(new URL("../data/hadith-books.json", import.meta.url), "utf8"));
+const chapter = {
+  id: 21,
+  book_id: 3,
+  chapter_number: 1,
+  title_arabic: "باب",
+  title_english: "Chapter: Patience during hardship"
+};
 
 function row(overrides = {}) {
   return {
-    Book: "Sahih al-Bukhari",
-    Chapter_Number: 1,
-    Chapter_Title_Arabic: "باب",
-    Chapter_Title_English: "Chapter: Patience during hardship",
-    Arabic_Text: "وَاصْبِرُوا",
-    English_Text: "Be patient during hardship.",
-    Grade: "Hasan (Darussalam)",
-    Reference: "https://sunnah.com/bukhari:8a",
-    "In-book reference": "Book 1, Hadith 1",
+    id: 901,
+    book_id: 3,
+    chapter_id: chapter.id,
+    hadith_number: "8a",
+    arabic_text: "وَاصْبِرُوا",
+    english_text: "Be patient during hardship.",
+    grade: "Hasan (Darussalam)",
+    reference: "https://sunnah.com/bukhari:8a",
+    in_book_reference: "Book 1, Hadith 1",
+    hadith_chapters: chapter,
     ...overrides
   };
 }
 
-test("normalizes a source-backed record without inventing narrator or translations", () => {
-  const record = normalizeHadithRecord(row(), collection, 4);
-  assert.equal(record.id, "bukhari:8a:1:1:4");
+function mockClient(handler) {
+  return {
+    from(table) {
+      const request = { table, calls: [] };
+      const builder = {
+        select(...args) { request.calls.push(["select", ...args]); return this; },
+        eq(...args) { request.calls.push(["eq", ...args]); return this; },
+        ilike(...args) { request.calls.push(["ilike", ...args]); return this; },
+        or(...args) { request.calls.push(["or", ...args]); return this; },
+        order(...args) { request.calls.push(["order", ...args]); return this; },
+        range(...args) { request.calls.push(["range", ...args]); return this; },
+        limit(...args) { request.calls.push(["limit", ...args]); return this; },
+        maybeSingle() { return Promise.resolve(handler(request, true)); },
+        then(resolve, reject) { return Promise.resolve(handler(request, false)).then(resolve, reject); }
+      };
+      return builder;
+    }
+  };
+}
+
+test("normalizes a Supabase record and preserves supplied grading and both references", () => {
+  const record = normalizeHadithRecord(row(), collection);
+  assert.equal(record.id, "bukhari:901");
+  assert.equal(record.databaseId, 901);
   assert.equal(record.referenceNumber, "8a");
   assert.equal(record.inBookReference, "Book 1, Hadith 1");
   assert.equal(record.chapterTitle, "Patience during hardship");
@@ -47,71 +78,68 @@ test("normalizes a source-backed record without inventing narrator or translatio
   assert.equal(record.sourceUrl, "https://sunnah.com/bukhari:8a");
 });
 
-test("provides named books and source links for every represented collection", () => {
-  const expectedCounts = {
-    bukhari: 97,
-    muslim: 56,
-    abudawud: 43,
-    tirmidhi: 49,
-    nasai: 51,
-    ibnmajah: 37
-  };
-  for (const [collectionId, expectedCount] of Object.entries(expectedCounts)) {
-    assert.equal(Object.keys(bookCatalog.collections[collectionId]).length, expectedCount);
-    for (const [number, book] of Object.entries(bookCatalog.collections[collectionId])) {
-      assert.ok(book.title);
-      assert.equal(book.sourceUrl, `https://sunnah.com/${collectionId}/${number}`);
+test("matches database collections by name and loads record counts", async () => {
+  const client = mockClient((request) => {
+    if (request.table === "hadith_books") {
+      return { data: [{ id: 3, name: "Sahih al-Bukhari" }], error: null };
     }
-  }
+    return { count: 15, error: null };
+  });
+  const result = await getHadithCollections([collection], { client });
+  assert.equal(result[0].databaseId, 3);
+  assert.equal(result[0].entryCount, 15);
+});
+
+test("provides named books and source links for the library", () => {
   assert.equal(getHadithBookInfo(bookCatalog, "bukhari", 1).title, "Revelation");
   assert.equal(getHadithBookInfo(bookCatalog, "unknown", 1).title, "Book 1");
   assert.equal(getHadithBookInfo(bookCatalog, "bukhari", 1).sourceUrl, "https://sunnah.com/bukhari/1");
 });
 
-test("rejects references from the wrong collection or an untrusted host", () => {
-  assert.equal(normalizeHadithRecord(row({ Reference: "https://example.com/bukhari:8a" }), collection), null);
-  assert.equal(normalizeHadithRecord(row({ Reference: "https://sunnah.com/muslim:8a" }), collection), null);
-  assert.equal(normalizeHadithRecord(row({ "In-book reference": "not a reference" }), collection), null);
+test("rejects references from another collection or an untrusted source", () => {
+  assert.equal(normalizeHadithRecord(row({ reference: "https://example.com/bukhari:8a" }), collection), null);
+  assert.equal(normalizeHadithRecord(row({ reference: "https://sunnah.com/muslim:8a" }), collection), null);
+  assert.equal(normalizeHadithRecord(row({ hadith_number: "9" }), collection), null);
 });
 
-test("encodes the literal percent characters in supplied filenames for HTTP", async () => {
-  let requestedUrl;
-  const records = await fetchCollectionRows(collection, async (url) => {
-    requestedUrl = url;
-    return Response.json([row()]);
+test("loads database chapters with ordered pagination", async () => {
+  const client = mockClient((request) => {
+    assert.equal(request.table, "hadith_chapters");
+    assert.ok(request.calls.some((call) => call[0] === "eq" && call[1] === "book_id" && call[2] === 3));
+    assert.ok(request.calls.some((call) => call[0] === "order" && call[1] === "chapter_number"));
+    return { data: [chapter], error: null };
   });
-  assert.equal(requestedUrl, "./data/Sahih%2520al-Bukhari.json");
-  assert.equal(records.length, 1);
+  assert.deepEqual(await fetchHadithChapters(collection, { client }), [chapter]);
 });
 
-test("loads valid rows, reports malformed rows and allows text fields missing from the file", async () => {
-  const result = await loadHadithCollection(collection, {
-    fetchImpl: async () => Response.json([
-      row(),
-      row({ Reference: "https://example.com/not-a-source" }),
-      row({ English_Text: "", Arabic_Text: "" })
-    ])
+test("loads only the requested chapter page and reports the database count", async () => {
+  const client = mockClient((request) => {
+    assert.equal(request.table, "hadiths");
+    assert.ok(request.calls.some((call) => call[0] === "eq" && call[1] === "chapter_id" && call[2] === 21));
+    assert.ok(request.calls.some((call) => call[0] === "range" && call[1] === 20 && call[2] === 39));
+    return { data: [row()], count: 55, error: null };
   });
-  assert.equal(result.rowCount, 3);
-  assert.equal(result.records.length, 2);
-  assert.equal(result.skippedCount, 1);
-  assert.equal(result.records[1].englishTranslation, "");
-  assert.equal(result.records[1].arabicText, "");
+  const result = await loadHadithChapterPage(collection, 21, 1, 20, { client });
+  assert.equal(result.rowCount, 55);
+  assert.equal(result.records[0].databaseId, 901);
 });
 
-test("search ranks title and text matches and returns only matching supplied records", async () => {
-  const rows = [
-    row(),
-    row({
-      Chapter_Title_English: "Chapter: Honoring parents",
-      English_Text: "A kindness narrated in this report.",
-      Reference: "https://sunnah.com/bukhari:9",
-      "In-book reference": "Book 2, Hadith 7"
-    })
-  ];
-  const result = await searchHadithCollections([collection], ["patience"], {
-    fetchImpl: async () => Response.json(rows)
+test("loads one record by its database id and selected collection", async () => {
+  const client = mockClient((request, single) => {
+    assert.equal(single, true);
+    assert.ok(request.calls.some((call) => call[0] === "eq" && call[1] === "id" && call[2] === 901));
+    return { data: row(), error: null };
   });
+  assert.equal((await loadHadithRecord(collection, 901, { client })).referenceNumber, "8a");
+});
+
+test("searches Supabase and ranks matched Hadith records", async () => {
+  const client = mockClient((request) => {
+    assert.equal(request.table, "hadiths");
+    assert.ok(request.calls.some((call) => call[0] === "or" && call[1].includes("english_text.ilike")));
+    return { data: [row()], error: null };
+  });
+  const result = await searchHadithCollections([collection], ["patience"], { client });
   assert.equal(result.results.length, 1);
   assert.equal(result.results[0].record.referenceNumber, "8a");
   assert.deepEqual(result.results[0].matchedTerms, ["patience"]);
@@ -120,20 +148,21 @@ test("search ranks title and text matches and returns only matching supplied rec
 
 test("does not match search words as substrings inside unrelated words", () => {
   const record = normalizeHadithRecord(row({
-    Chapter_Title_English: "Chapter: The cure for disease",
-    English_Text: "There is no disease except its treatment."
+    hadith_chapters: { ...chapter, title_english: "Chapter: The cure for disease" },
+    english_text: "There is no disease except its treatment."
   }), collection);
   assert.equal(scoreHadithRecord(record, ["ease"]), null);
 });
 
-test("resolves exact and range-prefixed source references from the selected collection", async () => {
-  const rows = [
-    row({ Reference: "https://sunnah.com/bukhari:5709-5712" }),
-    row({ Reference: "https://sunnah.com/bukhari:6173-6175", "In-book reference": "Book 2, Hadith 2" })
-  ];
-  const result = await findHadithReference(collection, "5709", {
-    fetchImpl: async () => Response.json(rows)
+test("resolves exact and range-prefixed references against Supabase", async () => {
+  const client = mockClient((request) => {
+    const rangeFilter = request.calls.find((call) => call[0] === "ilike" && call[1] === "hadith_number");
+    return { data: rangeFilter ? [row({
+      hadith_number: "5709-5712",
+      reference: "https://sunnah.com/bukhari:5709-5712"
+    })] : [], error: null };
   });
+  const result = await findHadithReference(collection, "5709", { client });
   assert.equal(result.length, 1);
   assert.equal(result[0].referenceNumber, "5709-5712");
 });

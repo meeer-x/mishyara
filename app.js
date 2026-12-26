@@ -1,5 +1,6 @@
-import { deriveSearchTerms, fetchSurah, fetchSurahIndex, filterSurahIndex, searchQuranEvidence } from "./assets/js/sources.js";
-import { findHadithReference, searchHadithCollections } from "./assets/js/hadith-data.js";
+import { deriveSearchTerms, fetchFullQuranArabic, fetchSurah, fetchSurahIndex, filterSurahIndex, searchQuranEvidence } from "./assets/js/sources.js";
+import { layoutMushafPages, MUSHAF_LINES_PER_PAGE } from "./assets/js/mushaf-layout.js";
+import { findHadithReference, getHadithCollections, searchHadithCollections } from "./assets/js/hadith-data.js";
 import {
   getAccountState,
   getSavedReferences,
@@ -12,6 +13,7 @@ import {
   subscribeAccount,
   syncSavedReferences,
   toggleSavedReference,
+  updateUsername,
   updatePassword
 } from "./assets/js/account.js";
 
@@ -35,6 +37,11 @@ let surahIndex = [];
 let currentSurah = null;
 let currentSurahNumber = 1;
 let currentAyahPage = 0;
+let currentMushafPage = 1;
+let currentMushafRecords = [];
+let currentMushafLayout = null;
+let currentMushafLayoutWidth = 0;
+let mushafPageRequest = 0;
 let toastTimer;
 let bookmarks = getSavedReferences();
 let latestEvidence = null;
@@ -80,7 +87,8 @@ function showPage(name, options = {}) {
     renderBookmarks();
   }
   if (page === "quran") {
-    if (options.surah) openSurah(options.surah, options.ayah);
+    if (options.mushafPage) openMushafPage(options.mushafPage, options.surah, options.ayah);
+    else if (options.surah) openSurah(options.surah, options.ayah);
     else showSurahList();
   }
   if (!options.keepPosition) window.scrollTo({ top: 0, behavior: "smooth" });
@@ -92,7 +100,8 @@ function readRoute() {
   const params = new URLSearchParams(query);
   showPage(name, {
     surah: Number(params.get("surah")) || null,
-    ayah: Number(params.get("ayah")) || null
+    ayah: Number(params.get("ayah")) || null,
+    mushafPage: Number(params.get("page")) || null
   });
 }
 
@@ -111,15 +120,15 @@ function renderCollections(collections) {
       <h2>${escapeHtml(collection.name)}</h2>
       <p class="collection-compiler">${escapeHtml(collection.compiler)}</p>
       <p>${escapeHtml(collection.description)}</p>
-      <div class="collection-unavailable">${Number(collection.entryCount).toLocaleString()} supplied records · ${Number(collection.bookCount).toLocaleString()} book numbers represented</div>
-      <a class="text-link" href="hadith/?collection=${encodeURIComponent(collection.id)}">Browse books <span aria-hidden="true">→</span></a>
+      <div class="collection-unavailable">${Number(collection.entryCount).toLocaleString()} database records</div>
+      <a class="text-link" href="hadith/?collection=${encodeURIComponent(collection.id)}">Browse collection <span aria-hidden="true">→</span></a>
       <a class="text-link publisher-link" href="${escapeHtml(collection.url)}" target="_blank" rel="noopener noreferrer">Open publisher's collection <span aria-hidden="true">↗</span></a>
     </article>`).join("");
 }
 
 function configureCollectionSelector(collections) {
   const selector = document.querySelector("#hadith-collection-scope");
-  selector.innerHTML = '<option value="all">All six (downloads each file)</option>' + collections.map((collection) =>
+  selector.innerHTML = '<option value="all">All six (searches Supabase)</option>' + collections.map((collection) =>
     `<option value="${escapeHtml(collection.id)}">${escapeHtml(collection.name)} only</option>`
   ).join("");
 }
@@ -158,12 +167,13 @@ async function loadMetadata() {
     const response = await fetch("./data/sources.json");
     if (!response.ok) throw new Error(`Source metadata request failed (${response.status}).`);
     const metadata = await response.json();
-    hadithCollections = metadata.hadith.collections;
+    hadithCollections = await getHadithCollections(metadata.hadith.collections);
     renderCollections(hadithCollections);
     configureCollectionSelector(hadithCollections);
   } catch (error) {
-    console.error("Could not load source metadata.", error);
-    document.querySelector("#hadith-collections").innerHTML = '<p class="api-message error-message">Collection details could not be loaded. Try refreshing the page.</p>';
+    console.error("Could not load Supabase Hadith collections.", error);
+    document.querySelector("#hadith-collections").innerHTML = `<p class="api-message error-message">Hadith database unavailable: ${escapeHtml(error.message || "Try refreshing the page.")}</p>`;
+    document.querySelector("#hadith-collection-scope").innerHTML = '<option value="all">Hadith database unavailable</option>';
   }
 }
 
@@ -208,8 +218,9 @@ async function openSurah(number, ayahNumber = null) {
     const validAyah = Number.isInteger(requestedAyah) && requestedAyah >= 1 && requestedAyah <= currentSurah.length;
     if (ayahNumber && !validAyah) toast("That verse number does not exist in this Surah.");
     currentAyahPage = validAyah ? Math.floor((requestedAyah - 1) / 20) : 0;
+    currentMushafPage = (validAyah ? currentSurah[requestedAyah - 1] : currentSurah[0]).page;
     renderSurahReader();
-    if (validAyah) requestAnimationFrame(() => document.querySelector(`#ayah-${requestedAyah}`)?.scrollIntoView({ behavior: "smooth", block: "center" }));
+    if (validAyah) requestAnimationFrame(() => document.querySelector(`#ayah-${surahNumber}-${requestedAyah}`)?.scrollIntoView({ behavior: "smooth", block: "center" }));
   } catch (error) {
     console.error("Could not load Quran chapter.", error);
     reader.innerHTML = `<div class="api-message error-message"><h2>Surah could not be loaded</h2><p>${escapeHtml(error.message || "The Quran source is unavailable right now.")}</p><button class="button button-outline" type="button" data-back-surahs>Back to Surahs</button></div>`;
@@ -231,6 +242,7 @@ function renderSurahReader() {
       <div class="reader-title"><p class="eyebrow"><span></span> ${escapeHtml(meta.englishNameTranslation)} · ${currentSurah.length} AYAT</p><h2>${escapeHtml(meta.englishName)}</h2><p class="reader-arabic-name" lang="ar" dir="rtl">${escapeHtml(meta.arabicName)}</p></div>
       <div class="reader-navigation"><button type="button" data-surah-step="-1" ${currentSurahNumber === 1 ? "disabled" : ""} aria-label="Previous Surah">← Previous</button><span>${currentSurahNumber} / 114</span><button type="button" data-surah-step="1" ${currentSurahNumber === 114 ? "disabled" : ""} aria-label="Next Surah">Next →</button></div>
     </div>
+    <div class="reader-mode-switch" role="group" aria-label="Quran reading layout"><button type="button" data-reader-mode="verses" aria-pressed="true">Verse view</button><button type="button" data-reader-mode="mushaf" aria-pressed="false">Full page · 15 lines</button></div>
     <div class="edition-label"><span>ARABIC · UTHMANI</span><span>ENGLISH · SAHEEH INTERNATIONAL</span><span>URDU · JALANDHRY</span></div>
     <div class="ayah-list">${verses.map(renderAyah).join("")}</div>
     <div class="pagination"><button type="button" data-ayah-page="-1" ${currentAyahPage === 0 ? "disabled" : ""}>← Previous verses</button><span>Verses ${start + 1}–${Math.min(start + pageSize, currentSurah.length)} of ${currentSurah.length}</span><button type="button" data-ayah-page="1" ${currentAyahPage >= pageCount - 1 ? "disabled" : ""}>Next verses →</button></div>
@@ -240,13 +252,96 @@ function renderSurahReader() {
 function renderAyah(ayah) {
   const id = `quran:${ayah.surah.number}:${ayah.numberInSurah}`;
   const isSaved = bookmarks.some((item) => item.id === id);
-  return `<article class="ayah-card" id="ayah-${ayah.numberInSurah}">
+  return `<article class="ayah-card" id="ayah-${ayah.surah.number}-${ayah.numberInSurah}">
     <div class="ayah-card-top"><span class="ayah-reference">SURAH ${ayah.surah.number} · VERSE ${ayah.numberInSurah}</span><button class="bookmark-button${isSaved ? " is-saved" : ""}" type="button" data-bookmark-ayah="${ayah.surah.number}:${ayah.numberInSurah}" aria-label="${isSaved ? "Remove bookmark" : "Bookmark"} ${ayah.surah.englishName} ${ayah.numberInSurah}" aria-pressed="${isSaved}">${isSaved ? "Saved" : "Save reference"}</button></div>
     <p class="ayah-arabic" lang="ar" dir="rtl">${escapeHtml(ayah.arabic)}</p>
     <div class="translation-block"><span>SAHEEH INTERNATIONAL · ENGLISH TRANSLATION</span><p>${escapeHtml(ayah.english)}</p></div>
     <div class="translation-block urdu-block" lang="ur" dir="rtl"><span>JALANDHRY · اردو ترجمہ</span><p>${escapeHtml(ayah.urdu)}</p></div>
     <div class="ayah-actions"><button type="button" data-copy-reference="${escapeHtml(ayah.surah.number)}:${escapeHtml(ayah.numberInSurah)}">Copy reference</button><button type="button" data-share-reference="quran:${escapeHtml(ayah.surah.number)}:${escapeHtml(ayah.numberInSurah)}">Share</button><a href="https://api.alquran.cloud/v1/ayah/${ayah.number}/en.sahih" target="_blank" rel="noopener noreferrer">Source record ↗</a></div>
   </article>`;
+}
+
+function openMushafPage(pageNumber, surahNumber = null, ayahNumber = null) {
+  const page = Number(pageNumber);
+  if (!Number.isInteger(page) || page < 1) {
+    toast("Choose a Quran reading page from 1 onward.");
+    return;
+  }
+  currentMushafPage = page;
+  currentMushafRecords = [];
+  document.querySelector("#quran-list-view").hidden = true;
+  const reader = document.querySelector("#quran-reader");
+  reader.hidden = false;
+  reader.innerHTML = `
+    <div class="reader-heading">
+      <button class="back-link" type="button" data-back-surahs>← All Surahs</button>
+      <div class="reader-title"><p class="eyebrow"><span></span> UTHMANI · 15-LINE READER</p><h2>The Quran</h2><p class="reader-arabic-name" lang="ar" dir="rtl">القرآن الكريم</p></div>
+      <span class="reader-page-count">PAGE ${page}</span>
+    </div>
+    <div class="reader-mode-switch" role="group" aria-label="Quran reading layout"><button type="button" data-reader-mode="verses" aria-pressed="false">Verse view</button><button type="button" data-reader-mode="mushaf" aria-pressed="true">Full page · 15 lines</button></div>
+    <div id="mushaf-page-content" aria-live="polite"><article class="mushaf-page"><div class="loading-panel" role="status"><span class="spinner"></span><span>Loading Quran page ${page}…</span></div></article></div>
+    <p class="reader-source">Arabic Uthmani text is loaded from <a href="https://alquran.cloud/" target="_blank" rel="noopener noreferrer">AlQuran Cloud</a>. Reader pages reflow the Quran into 15 lines and are not publisher page numbers. Open verse view for translations and verse actions.</p>`;
+  void loadMushafPage(page, ++mushafPageRequest, { surahNumber, ayahNumber });
+}
+
+async function loadMushafPage(page, requestId, anchor = {}) {
+  const content = document.querySelector("#mushaf-page-content");
+  try {
+    if (document.fonts?.ready) await document.fonts.ready;
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("This browser cannot measure text for the Mushaf page layout.");
+    context.direction = "rtl";
+    const preferredFont = window.innerWidth < 600 ? 34 : 38;
+    const pageWidth = Math.max(120, content.querySelector(".mushaf-page").clientWidth - 42);
+    if (!currentMushafLayout ||
+        Math.abs(currentMushafLayoutWidth - pageWidth) > 2 ||
+        currentMushafLayout.fontSize > preferredFont) {
+      const verses = await fetchFullQuranArabic();
+      if (requestId !== mushafPageRequest) return;
+      currentMushafLayout = layoutMushafPages(verses, pageWidth, (text, size) => {
+        context.font = `400 ${size}px "Noto Naskh Arabic", "Traditional Arabic", "Amiri", serif`;
+        return context.measureText(text).width;
+      }, { maxFontSize: preferredFont });
+      currentMushafLayoutWidth = pageWidth;
+    }
+    if (requestId !== mushafPageRequest) return;
+
+    let pageIndex = page - 1;
+    if (anchor.surahNumber != null && anchor.ayahNumber != null &&
+        Number.isInteger(Number(anchor.surahNumber)) && Number.isInteger(Number(anchor.ayahNumber))) {
+      pageIndex = currentMushafLayout.pages.findIndex(({ verses }) =>
+        verses.some((verse) => verse.surah.number === Number(anchor.surahNumber) &&
+          verse.numberInSurah === Number(anchor.ayahNumber))
+      );
+      if (pageIndex < 0) throw new Error("The requested verse could not be located in the Quran text.");
+    }
+    if (!currentMushafLayout.pages[pageIndex]) {
+      throw new Error(`Choose a Quran reading page from 1 to ${currentMushafLayout.pages.length}.`);
+    }
+    currentMushafPage = pageIndex + 1;
+    const mushafPage = currentMushafLayout.pages[pageIndex];
+    currentMushafRecords = mushafPage.verses;
+    const firstVerse = mushafPage.verses[0];
+    const lastVerse = mushafPage.verses[mushafPage.verses.length - 1];
+    const pageLineCount = mushafPage.lines.length;
+    const pageCount = currentMushafLayout.pages.length;
+    document.querySelector("#quran-reader .reader-page-count").textContent = `PAGE ${currentMushafPage} / ${pageCount}`;
+
+    content.innerHTML = `
+      <div class="mushaf-page-meta"><span>${escapeHtml(firstVerse.surah.englishName)} ${firstVerse.surah.number}:${firstVerse.numberInSurah}</span><span>${escapeHtml(mushafPage.surah.englishName)} · Reader page ${currentMushafPage}</span><span>${escapeHtml(lastVerse.surah.englishName)} ${lastVerse.surah.number}:${lastVerse.numberInSurah}</span></div>
+      <article class="mushaf-page" aria-label="Quran reader page ${currentMushafPage}">
+        <div class="mushaf-lines${currentMushafLayout.overflows ? " mushaf-lines-overflow" : ""}" lang="ar" dir="rtl" style="--mushaf-font-size:${currentMushafLayout.fontSize}px">${mushafPage.lines.map((line, index) => `
+          <p class="mushaf-line${line[0]?.isBismillah ? " bismillah-line" : ""}" aria-label="${line[0]?.isBismillah ? "Bismillah" : `Line ${index + 1}`}">${line.map((token) => `${escapeHtml(token.word)}${token.marker ? `<span class="mushaf-verse-marker">${escapeHtml(token.marker)}</span>` : ""}`).join(" ")}</p>`).join("")}</div>
+        <div class="mushaf-page-footer"><span>READER PAGE ${currentMushafPage}</span><span>${pageLineCount} of ${MUSHAF_LINES_PER_PAGE} lines</span></div>
+      </article>
+      <div class="pagination mushaf-pagination"><button type="button" data-mushaf-page="${currentMushafPage - 1}" ${currentMushafPage === 1 ? "disabled" : ""}>← Previous page</button><span>Page ${currentMushafPage} of ${pageCount}</span><button type="button" data-mushaf-page="${currentMushafPage + 1}" ${currentMushafPage >= pageCount ? "disabled" : ""}>Next page →</button></div>
+      <button class="mushaf-verse-link" type="button" data-reader-mode="verses">Open translations and verse actions ↗</button>`;
+  } catch (error) {
+    if (requestId !== mushafPageRequest) return;
+    console.error("Could not load Quran Mushaf page.", error);
+    content.innerHTML = `<div class="api-message error-message"><h2>Quran page could not be loaded</h2><p>${escapeHtml(error.message || "The Quran source is unavailable right now.")}</p><button class="button button-outline" type="button" data-mushaf-page="${page}">Try again</button></div>`;
+  }
 }
 
 function parseQuranReference(query) {
@@ -268,7 +363,7 @@ function parseHadithReference(query) {
 
 async function renderHadithReference(reference) {
   const results = document.querySelector("#evidence-results");
-  results.innerHTML = '<div class="loading-panel"><span class="spinner"></span><span>Checking this reference against the supplied collection file…</span></div>';
+  results.innerHTML = '<div class="loading-panel"><span class="spinner"></span><span>Checking this reference against Supabase…</span></div>';
   try {
     const records = await findHadithReference(reference.collection, reference.referenceNumber);
     renderEvidence(reference.label, {
@@ -409,22 +504,22 @@ function drawEvidenceResults() {
     <button type="button" data-evidence-filter="hadith" aria-pressed="${activeEvidenceFilter === "hadith"}">${hadithLabel}</button>
   </div>`;
   const headingText = directHadith
-    ? hadithEvidence.length ? "Hadith reference found in supplied source data" : "Hadith reference not found in supplied data"
+    ? hadithEvidence.length ? "Hadith reference found in the database" : "Hadith reference not found in the database"
     : latestEvidence.directQuran
       ? "Quran reference verified"
       : evidence.length || hadithEvidence.length
         ? "Source records matching your search"
         : "No source-checked matches found";
   const headingDetail = directHadith
-    ? `Reference checked against ${escapeHtml(directHadith.collection.name)} source numbering. File rows and numbering vary by supplied edition.`
+    ? `Reference checked against ${escapeHtml(directHadith.collection.name)} source numbering. Numbering can vary by edition.`
     : latestEvidence.directQuran
       ? "The Surah and verse were checked against the selected Quran source editions."
-      : `Search terms: ${terms.map(escapeHtml).join(", ") || "none"}. Quran matches are source-checked translation text; Hadith matches are keyword matches in the supplied local collection files. Neither search is a ruling or scholarly interpretation.`;
+      : `Search terms: ${terms.map(escapeHtml).join(", ") || "none"}. Quran matches are source-checked translation text; Hadith matches are keyword matches in the selected Supabase collections. Neither search is a ruling or scholarly interpretation.`;
   const heading = `<div class="results-heading"><p class="eyebrow"><span></span> RELEVANT ISLAMIC EVIDENCE</p><h2>${headingText}</h2><p>${headingDetail}</p></div>`;
   const cards = activeEvidenceFilter === "hadith" || !quranSearched ? "" : evidence.map((ayah) => `
     <article class="ayah-card evidence-card">
       <div class="ayah-card-top"><span class="ayah-reference">QURAN · ${escapeHtml(ayah.surah.englishName)} ${escapeHtml(ayah.reference)}</span><button class="bookmark-button${bookmarks.some((item) => item.id === `quran:${ayah.surah.number}:${ayah.numberInSurah}`) ? " is-saved" : ""}" type="button" data-bookmark-ayah="${ayah.surah.number}:${ayah.numberInSurah}" aria-pressed="${bookmarks.some((item) => item.id === `quran:${ayah.surah.number}:${ayah.numberInSurah}`)}">${bookmarks.some((item) => item.id === `quran:${ayah.surah.number}:${ayah.numberInSurah}`) ? "Saved" : "Save reference"}</button></div>
-      ${ayah.matchedTerms && ayah.matchedTerms.length ? `<p class="match-note">Translation text matched: ${ayah.matchedTerms.map(escapeHtml).join(", ")}</p>` : ""}
+      ${ayah.matchedTerms && ayah.matchedTerms.length ? `<p class="match-note"><strong>Your search:</strong> “${escapeHtml(latestQuestion)}”<br><strong>Search terms used:</strong> ${terms.map(escapeHtml).join(", ")}<br><strong>Matched in this translation:</strong> ${ayah.matchedTerms.map(escapeHtml).join(", ")}</p>` : ""}
       <p class="ayah-arabic" lang="ar" dir="rtl">${escapeHtml(ayah.arabic)}</p>
       <div class="translation-block"><span>SAHEEH INTERNATIONAL · ENGLISH TRANSLATION</span><p>${escapeHtml(ayah.english)}</p></div>
       <div class="translation-block urdu-block" lang="ur" dir="rtl"><span>JALANDHRY · اردو ترجمہ</span><p>${escapeHtml(ayah.urdu)}</p></div>
@@ -440,7 +535,7 @@ function drawEvidenceResults() {
       hadithPanel = hadithEvidence.map((item) => {
         const record = item.record || item;
         const matches = item.matchedTerms || [];
-        const matchNote = matches.length ? `<p class="match-note">Matched terms: ${matches.map(escapeHtml).join(", ")}</p>` : "";
+        const matchNote = matches.length ? `<p class="match-note"><strong>Your search:</strong> “${escapeHtml(latestQuestion)}”<br><strong>Search terms used:</strong> ${terms.map(escapeHtml).join(", ")}<br><strong>Matched in this narration:</strong> ${matches.map(escapeHtml).join(", ")}</p>` : "";
         return `${matchNote}${renderHadithCard(record, { showLibraryLink: true })}`;
       }).join("");
       const skipped = latestEvidence.hadithSkippedByCollection || [];
@@ -463,6 +558,11 @@ function renderAccountPanel() {
   const panel = document.querySelector("#account-panel");
   if (!panel) return;
   const state = getAccountState();
+  const username = typeof state.user?.user_metadata?.username === "string"
+    ? state.user.user_metadata.username
+    : "";
+  const profileLink = document.querySelector("[data-route='profile']");
+  if (profileLink) profileLink.textContent = username ? `@${username}` : "Profile";
   const message = accountMessage || state.error;
   const notice = message ? `<p class="account-message${state.error && !accountMessage ? " error-message" : ""}" role="status">${escapeHtml(message)}</p>` : "";
 
@@ -479,7 +579,7 @@ function renderAccountPanel() {
     return;
   }
   if (state.user) {
-    panel.innerHTML = `<div class="account-panel"><div><span class="card-index">SIGNED IN</span><h2>${escapeHtml(state.user.email || "Your account")}</h2><p>${state.syncing ? "Syncing your saved references…" : "Your references sync to your account when you are online."}</p></div>${notice}<div class="account-actions"><button class="button button-outline" type="button" data-account-action="sync" ${state.syncing ? "disabled" : ""}>Sync saves</button><button class="button button-outline" type="button" data-account-action="signout">Sign out</button></div><p class="hadith-library-note">Signing out keeps this device’s saved references here; it does not delete your cloud saves.</p></div>`;
+    panel.innerHTML = `<div class="account-panel"><div><span class="card-index">SIGNED IN</span><h2>${username ? `@${escapeHtml(username)}` : escapeHtml(state.user.email || "Your account")}</h2><p>${escapeHtml(state.user.email || "")}</p><p>${state.syncing ? "Syncing your saved references…" : "Your references sync to your account when you are online."}</p></div>${notice}<form id="account-username-form" class="account-form"><label>Username<input name="username" type="text" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" value="${escapeHtml(username)}" placeholder="Choose a username" required></label><p class="account-hint">3–24 characters: letters, numbers, and underscores. This name appears in the site navigation.</p><div class="account-actions"><button class="button button-outline" type="submit">Save username</button></div></form><div class="account-actions"><button class="button button-outline" type="button" data-account-action="sync" ${state.syncing ? "disabled" : ""}>Sync saves</button><button class="button button-outline" type="button" data-account-action="signout">Sign out</button></div><p class="hadith-library-note">Signing out keeps this device’s saved references here; it does not delete your cloud saves.</p></div>`;
     return;
   }
 
@@ -489,7 +589,7 @@ function renderAccountPanel() {
   }
 
   const creating = accountMode === "signup";
-  panel.innerHTML = `<div class="account-panel"><span class="card-index">YOUR ACCOUNT</span><h2>${creating ? "Create an account." : "Sign in to sync your saves."}</h2><p>${creating ? "Use your email and a password to create an account." : "Your local saves will be merged into your account after you sign in."}</p>${notice}<form id="account-auth-form" class="account-form"><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" autocomplete="${creating ? "new-password" : "current-password"}" minlength="8" required></label><div class="account-actions"><button class="button button-light" type="submit">${creating ? "Create account" : "Sign in"}</button>${creating ? '<button class="button button-outline" type="button" data-account-mode="signin">I already have an account</button>' : '<button class="button button-outline" type="button" data-account-mode="signup">Create an account</button>'}</div></form>${creating ? "" : '<button class="account-reset" type="button" data-account-mode="reset">Forgot password?</button>'}</div>`;
+  panel.innerHTML = `<div class="account-panel"><span class="card-index">YOUR ACCOUNT</span><h2>${creating ? "Create an account." : "Sign in to sync your saves."}</h2><p>${creating ? "Choose a username, then use your email and a password to create an account." : "Your local saves will be merged into your account after you sign in."}</p>${notice}<form id="account-auth-form" class="account-form">${creating ? '<label>Username<input name="username" type="text" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" placeholder="Choose a username" required></label><p class="account-hint">3–24 characters: letters, numbers, and underscores. This name appears in the site navigation.</p>' : ""}<label>Email<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" autocomplete="${creating ? "new-password" : "current-password"}" minlength="8" required></label><div class="account-actions"><button class="button button-light" type="submit">${creating ? "Create account" : "Sign in"}</button>${creating ? '<button class="button button-outline" type="button" data-account-mode="signin">I already have an account</button>' : '<button class="button button-outline" type="button" data-account-mode="signup">Create an account</button>'}</div></form>${creating ? "" : '<button class="account-reset" type="button" data-account-mode="reset">Forgot password?</button>'}</div>`;
 }
 
 function refreshBookmarks() {
@@ -648,9 +748,34 @@ document.addEventListener("click", async (event) => {
     location.hash = ayah ? `quran?surah=${number}&ayah=${ayah}` : `quran?surah=${number}`;
     return;
   }
+  if (target.matches("[data-open-mushaf]")) {
+    location.hash = "quran?page=1";
+    return;
+  }
+  if (target.matches("[data-reader-mode='mushaf']")) {
+    const verse = currentSurah && currentSurah[Math.min(currentAyahPage * 20, currentSurah.length - 1)];
+    const params = new URLSearchParams({ page: "1" });
+    if (verse) {
+      params.set("surah", String(verse.surah.number));
+      params.set("ayah", String(verse.numberInSurah));
+    }
+    location.hash = `quran?${params}`;
+    return;
+  }
+  if (target.matches("[data-reader-mode='verses']")) {
+    const verse = currentMushafRecords[0];
+    if (!verse) return;
+    location.hash = `quran?surah=${verse.surah.number}&ayah=${verse.numberInSurah}`;
+    return;
+  }
+  if (target.matches("[data-mushaf-page]")) {
+    location.hash = `quran?page=${Number(target.dataset.mushafPage)}`;
+    return;
+  }
   if (target.matches("[data-back-surahs]")) {
     currentSurah = null;
-    showSurahList();
+    if (location.hash === "#quran") showSurahList();
+    else location.hash = "quran";
     return;
   }
   if (target.matches("[data-surah-step]")) {
@@ -743,6 +868,23 @@ document.addEventListener("click", async (event) => {
 });
 
 document.addEventListener("submit", async (event) => {
+  if (event.target.matches("#account-username-form")) {
+    event.preventDefault();
+    const form = event.target;
+    const submitButton = form.querySelector("button[type='submit']");
+    const username = String(new FormData(form).get("username") || "");
+    submitButton.disabled = true;
+    accountMessage = "";
+    try {
+      await updateUsername(username);
+      accountMessage = "Your username has been updated.";
+    } catch (error) {
+      console.error("Could not update profile username.", error);
+      accountMessage = error.message || "The username could not be updated.";
+    }
+    renderAccountPanel();
+    return;
+  }
   if (event.target.matches("#account-recovery-form")) {
     event.preventDefault();
     const form = event.target;
@@ -773,12 +915,13 @@ document.addEventListener("submit", async (event) => {
   const values = new FormData(form);
   const email = String(values.get("email") || "").trim();
   const password = String(values.get("password") || "");
+  const username = String(values.get("username") || "").trim();
   const submitButton = form.querySelector("button[type='submit']");
   submitButton.disabled = true;
   accountMessage = "";
   try {
     if (accountMode === "signup") {
-      const signedIn = await signUp(email, password);
+      const signedIn = await signUp(email, password, username);
       accountMode = "signin";
       accountMessage = signedIn
         ? "Your account is ready and your saved references are synced."
