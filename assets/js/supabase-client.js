@@ -8,12 +8,12 @@ export function getSupabaseClient() {
       const response = await fetch("/.netlify/functions/auth-config", { cache: "no-store" });
       const config = await response.json();
       if (!response.ok) {
-        const error = new Error(config.error || "Supabase configuration is unavailable.");
+        const error = new Error(config.error || "The account service is unavailable.");
         error.status = response.status;
         throw error;
       }
       if (typeof config.url !== "string" || typeof config.publishableKey !== "string") {
-        throw new Error("Supabase configuration is incomplete.");
+        throw new Error("The account service configuration is incomplete.");
       }
       return createClient(config.url, config.publishableKey, {
         auth: {

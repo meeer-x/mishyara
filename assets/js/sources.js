@@ -1,3 +1,5 @@
+import { expandSearchTerms } from "./search-terms.js";
+
 export const QURAN_API = "https://api.alquran.cloud/v1";
 export const QURAN_EDITIONS = ["quran-uthmani", "en.sahih", "ur.jalandhry"];
 const STOP_WORDS = new Set([
@@ -189,7 +191,7 @@ export function deriveSearchTerms(question) {
   const words = normalized.toLocaleLowerCase().match(/[\p{L}\p{N}]{3,}/gu) || [];
   const uniqueWords = [...new Set(words.filter((word) => !STOP_WORDS.has(word)))];
   const terms = topic ? [...topic.terms, ...uniqueWords] : uniqueWords;
-  return [...new Set(terms)].slice(0, 4);
+  return expandSearchTerms([...new Set(terms)], { includeArabic: false, maxTerms: 12 });
 }
 
 export async function searchQuranEvidence(question) {

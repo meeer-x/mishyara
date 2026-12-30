@@ -17,7 +17,7 @@ npm run dev
 
 The site can also be served with any static web server, but the Netlify function will not run. In that case, Ask MISHYARA uses its browser-side Quran source adapter. Opening `index.html` directly as a `file:` URL is not supported because browser modules and API requests require an HTTP origin.
 
-Pillars, Schools of Thought, Quran/Hadith basics and the browsable Hadith library are separate pages under `pillars/`, `schools/`, `basics/` and `hadith/`. Pillar and school content is stored in `data/pillars.json` and `data/schools.json`. The main `index.html` contains the home, Ask, Quran, collection index, saved-reference and about views; choosing a collection opens its dedicated page and book/chapter navigation.
+The pillars, Quran/Hadith basics and browsable Hadith library are separate pages under `pillars/`, `basics/` and `hadith/`. Pillar content is stored in `data/pillars.json`. The main `index.html` contains the home, Ask, Quran, collection index, saved-reference and about views; choosing a collection opens its dedicated page and book/chapter navigation.
 
 Run checks with:
 

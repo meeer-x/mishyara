@@ -99,7 +99,7 @@ function refreshBookmarks() {
 }
 
 function renderChapterCards(chapters) {
-  if (!chapters.length) return '<div class="empty-state"><h2>No chapters are available</h2><p>This collection has no readable chapters in Supabase.</p></div>';
+  if (!chapters.length) return '<div class="empty-state"><h2>No chapters are available</h2><p>This collection has no readable chapters in the library.</p></div>';
   return `<div class="hadith-chapter-grid">${chapters.map((chapter) => {
     const title = requiredText(chapter.title_english).replace(/^Chapter:\s*/i, "") || `Chapter ${chapter.chapter_number}`;
     const arabic = chapter.title_arabic
@@ -117,7 +117,7 @@ function renderCollectionView(data, route, searchResults = null) {
     <label class="hadith-book-search">Search this collection<input id="hadith-book-search" type="search" value="${escapeHtml(query)}" placeholder="Search text, chapter or reference"></label>
     ${hasQuery
       ? `<p class="hadith-result-count">${resultRows.length} matching records shown${searchResults?.results.length === 12 ? " · top results" : ""}</p><div class="hadith-results-list">${resultRows.map((item) => renderRecord(item.record)).join("") || '<div class="empty-state"><p>No records matched this search.</p></div>'}</div>`
-      : `<p class="hadith-library-note">Choose a chapter to load its narrations directly from Supabase.</p>${renderChapterCards(data.chapters)}`}`;
+      : `<p class="hadith-library-note">Choose a chapter to load its narrations from the collection database.</p>${renderChapterCards(data.chapters)}`}`;
 }
 
 function renderChapterView(data, chapter, pageData, page) {
@@ -131,7 +131,7 @@ function renderChapterView(data, chapter, pageData, page) {
 }
 
 function renderSingleRecord(record) {
-  if (!record) return '<div class="empty-state"><h2>Record not available</h2><p>This record could not be verified in the selected Supabase collection.</p></div>';
+  if (!record) return '<div class="empty-state"><h2>Record not available</h2><p>This record could not be verified in the selected collection.</p></div>';
   const chapterRoute = `?collection=${encodeURIComponent(record.collectionId)}&amp;chapter=${record.chapterId || ""}`;
   return `<div class="hadith-subheading"><a class="back-link" data-browser-route href="${chapterRoute}">← Back to chapter</a><div><p class="eyebrow"><span></span> FULL SOURCE RECORD</p><h3>${escapeHtml(referenceLabel(record))}</h3></div></div>
     <div class="hadith-results-list">${renderRecord(record, { fullDetails: true })}</div>`;
@@ -147,7 +147,7 @@ async function renderBrowser(data, route) {
   } else if (route.get("chapter") !== null) {
     const chapter = data.chapters.find((item) => item.id === chapterId);
     if (!chapter) {
-      content = '<div class="empty-state"><h2>Chapter not available</h2><p>This chapter could not be found in the selected Supabase collection.</p></div>';
+      content = '<div class="empty-state"><h2>Chapter not available</h2><p>This chapter could not be found in the selected collection.</p></div>';
     } else {
       const requestedPage = Math.max(0, Number(route.get("page")) || 0);
       const pageData = await loadHadithChapterPage(collection, chapter.id, requestedPage, PAGE_SIZE);
@@ -169,9 +169,9 @@ async function renderBrowser(data, route) {
       <div class="reader-title"><p class="eyebrow"><span></span> ${collection.entryCount.toLocaleString()} DATABASE RECORDS</p><h2>${escapeHtml(collection.name)}</h2><p class="reader-arabic-name" lang="ar" dir="rtl">${escapeHtml(collection.arabicName)}</p></div>
       <span class="reader-navigation">${data.chapters.length} chapters</span>
     </div>
-    <p class="hadith-library-note">Compiled by ${escapeHtml(collection.compiler)}. Text, grading and numbering are read from Supabase. Verify edition differences at the linked source.</p>
+    <p class="hadith-library-note">Compiled by ${escapeHtml(collection.compiler)}. Text, grading and numbering are read from the collection database. Verify edition differences at the linked source.</p>
     ${content}
-    <p class="reader-source">Records are loaded on demand from the MISHYARA Supabase database. Sunnah.com source references are preserved for verification.</p>`;
+    <p class="reader-source">Records are loaded on demand from the MISHYARA collection database. Sunnah.com source references are preserved for verification.</p>`;
 }
 
 function toast(message) {
@@ -211,7 +211,7 @@ async function loadCollection(collection) {
   const sequence = ++collectionLoadSequence;
   browser.hidden = false;
   list.hidden = true;
-  browser.innerHTML = '<div class="loading-panel" role="status"><span class="spinner"></span><span>Loading chapters from Supabase…</span></div>';
+  browser.innerHTML = '<div class="loading-panel" role="status"><span class="spinner"></span><span>Loading collection chapters…</span></div>';
   try {
     let data = dataCache.get(collection.id);
     if (!data) {
@@ -219,7 +219,7 @@ async function loadCollection(collection) {
       dataCache.set(collection.id, data);
     }
     if (sequence !== collectionLoadSequence || currentRoute().get("collection") !== collection.id) return;
-    browser.innerHTML = '<div class="loading-panel" role="status"><span class="spinner"></span><span>Loading Supabase records…</span></div>';
+    browser.innerHTML = '<div class="loading-panel" role="status"><span class="spinner"></span><span>Loading Hadith records…</span></div>';
     await renderBrowser(data, currentRoute());
     if (sequence !== collectionLoadSequence || currentRoute().get("collection") !== collection.id) return;
     if (currentRoute().has("row")) requestAnimationFrame(() => document.querySelector(".hadith-card")?.scrollIntoView({ behavior: "smooth", block: "center" }));

@@ -4,6 +4,7 @@ import { test } from "node:test";
 import {
   fetchHadithChapters,
   findHadithReference,
+  expandHadithSearchTerms,
   getHadithBookInfo,
   getHadithCollections,
   loadHadithChapterPage,
@@ -144,6 +145,34 @@ test("searches Supabase and ranks matched Hadith records", async () => {
   assert.equal(result.results[0].record.referenceNumber, "8a");
   assert.deepEqual(result.results[0].matchedTerms, ["patience"]);
   assert.equal(scoreHadithRecord(result.results[0].record, ["not-present"]), null);
+});
+
+test("expands wudu transliterations to English and diacritized Arabic Hadith search", async () => {
+  const arabicRow = row({
+    arabic_text: "عَنْ عُثْمَانَ فِي الْوُضُوءِ",
+    english_text: "He described the ablution of the Prophet."
+  });
+  const client = mockClient((request) => {
+    const filter = request.calls.find((call) => call[0] === "or")?.[1] || "";
+    assert.ok(filter.includes('english_text.ilike."%ablution%"'));
+    assert.ok(filter.includes('arabic_text.ilike."%و%ض%و%ء%"'));
+    return { data: [arabicRow], error: null };
+  });
+  const result = await searchHadithCollections([collection], ["wudu"], { client });
+  assert.equal(result.results.length, 1);
+  assert.ok(result.results[0].matchedTerms.includes("ablution"));
+  assert.ok(result.results[0].matchedTerms.includes("وضوء"));
+});
+
+test("expands common prayer and patience terms across transliteration and Arabic", () => {
+  const prayerTerms = expandHadithSearchTerms(["namaz"]);
+  assert.ok(prayerTerms.includes("prayer"));
+  assert.ok(prayerTerms.includes("salah"));
+  assert.ok(prayerTerms.includes("صلاة"));
+
+  const patienceTerms = expandHadithSearchTerms(["صَبْر"]);
+  assert.ok(patienceTerms.includes("patience"));
+  assert.ok(patienceTerms.includes("sabr"));
 });
 
 test("does not match search words as substrings inside unrelated words", () => {

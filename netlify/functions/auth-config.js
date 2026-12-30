@@ -16,7 +16,7 @@ export default async function handler(request) {
   const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY;
   if (!url || !publishableKey) {
     return json(503, {
-      error: "Supabase is not configured. Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY."
+      error: "Online account services are not configured. Contact the site administrator."
     });
   }
 
@@ -24,10 +24,10 @@ export default async function handler(request) {
   try {
     parsedUrl = new URL(url);
   } catch {
-    return json(500, { error: "SUPABASE_URL must be a valid HTTPS URL." });
+    return json(500, { error: "The account service address must be a valid HTTPS URL." });
   }
   if (parsedUrl.protocol !== "https:" && parsedUrl.hostname !== "localhost") {
-    return json(500, { error: "SUPABASE_URL must use HTTPS." });
+    return json(500, { error: "The account service address must use HTTPS." });
   }
 
   return json(200, { url: parsedUrl.origin, publishableKey });

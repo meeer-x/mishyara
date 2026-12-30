@@ -1,4 +1,5 @@
 import { getSupabaseClient } from "./supabase-client.js";
+import { expandSearchTerms, normalizeSearchText } from "./search-terms.js";
 
 const HADITH_REFERENCE_PATTERN = /^\d+[a-z]*(?:-\d+[a-z]*)?$/i;
 const IN_BOOK_PATTERN = /^Book\s+(\d+)\s*,\s*Hadith\s+(\d+[a-z]*)$/i;
@@ -6,6 +7,9 @@ const GRADE_SOURCE_PATTERN = /^(.*?)\s*\(([^()]+)\)\s*$/;
 const PAGE_SIZE = 1000;
 const RECORD_COLUMNS = "id,book_id,chapter_id,hadith_number,arabic_text,english_text,grade,reference,in_book_reference,hadith_books(id,name),hadith_chapters(id,book_id,chapter_number,title_arabic,title_english)";
 const SEARCH_COLUMNS = ["hadith_number", "reference", "in_book_reference", "english_text", "arabic_text"];
+export function expandHadithSearchTerms(terms) {
+  return expandSearchTerms(terms);
+}
 
 function requiredText(value) {
   return typeof value === "string" ? value.trim() : "";
@@ -20,7 +24,7 @@ function normalizedName(value) {
 }
 
 function databaseError(error, operation) {
-  if (error) throw new Error(`Could not ${operation}: ${error.message || "Supabase request failed."}`);
+  if (error) throw new Error(`Could not ${operation}: ${error.message || "The collection service request failed."}`);
 }
 
 function sourceReference(collection, row) {
@@ -55,17 +59,17 @@ export async function getHadithCollections(metadataCollections, options = {}) {
     .select("id,name")
     .order("id");
   databaseError(error, "load Hadith collections");
-  if (!Array.isArray(books)) throw new Error("Supabase did not return Hadith collections.");
+  if (!Array.isArray(books)) throw new Error("The collection service did not return Hadith collections.");
 
   const collections = metadataCollections.map((collection) => {
     const match = books.find((book) => normalizedName(book.name) === normalizedName(collection.name));
     if (!match || !Number.isInteger(match.id)) {
-      throw new Error(`Supabase is missing the database collection for ${collection.name}.`);
+      throw new Error(`The collection database is missing ${collection.name}.`);
     }
     return { ...collection, databaseId: match.id, name: match.name };
   });
   if (collections.length !== books.length) {
-    throw new Error("Supabase contains a Hadith collection that is not described in the library metadata.");
+    throw new Error("The collection database has a collection not described in the library metadata.");
   }
   const counts = await Promise.all(collections.map(async (collection) => {
     const { count, error: countError } = await client
@@ -113,7 +117,7 @@ export function normalizeHadithRecord(row, collection) {
 
 export async function fetchHadithChapters(collection, options = {}) {
   if (!collection || !Number.isInteger(collection.databaseId)) {
-    throw new TypeError("A Supabase-backed Hadith collection is required.");
+    throw new TypeError("A database-backed Hadith collection is required.");
   }
   const client = options.client || await getSupabaseClient();
   const chapters = [];
@@ -171,31 +175,22 @@ export async function loadHadithRecord(collection, databaseId, options = {}) {
 }
 
 function searchableText(record) {
-  const text = `${record.referenceNumber} ${record.inBookReference} ${record.chapterTitle} ${record.chapterTitleArabic} ${record.arabicText} ${record.englishTranslation}`
-    .normalize("NFKC")
-    .toLocaleLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .trim();
-  return ` ${text} `;
+  const text = `${record.referenceNumber} ${record.inBookReference} ${record.chapterTitle} ${record.chapterTitleArabic} ${record.arabicText} ${record.englishTranslation}`;
+  const normalized = normalizeSearchText(text);
+  return ` ${normalized} `;
 }
 
 export function scoreHadithRecord(record, terms) {
   const haystack = searchableText(record);
-  const normalizedTerms = [...new Set(terms.map((term) => term.normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()).filter(Boolean))];
-  const matchedTerms = normalizedTerms.filter((term) => haystack.includes(` ${term} `));
+  const normalizedTerms = [...new Set(terms.map(normalizeSearchText).filter(Boolean))];
+  const matchedTerms = normalizedTerms.filter((term) => {
+    if (haystack.includes(` ${term} `)) return true;
+    return /\p{Script=Arabic}/u.test(term) && haystack.includes(` ال${term} `);
+  });
   if (!matchedTerms.length) return null;
-  const title = ` ${`${record.chapterTitle} ${record.chapterTitleArabic}`.normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
+  const title = ` ${normalizeSearchText(`${record.chapterTitle} ${record.chapterTitleArabic}`)} `;
   const titleMatches = matchedTerms.filter((term) => title.includes(` ${term} `)).length;
   return { record, matchedTerms, score: matchedTerms.length + titleMatches * 2 };
-}
-
-function safeSearchTerm(term) {
-  return String(term ?? "")
-    .normalize("NFKC")
-    .replace(/[^\p{L}\p{N}\s'-]/gu, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 80);
 }
 
 function ilikeFilter(column, term) {
@@ -203,13 +198,25 @@ function ilikeFilter(column, term) {
   return `${column}.ilike."%${escaped}%"`;
 }
 
+function arabicFlexibleFilter(term) {
+  const letters = [...term].filter((character) => /\p{Script=Arabic}/u.test(character));
+  if (letters.length < 2 || letters.length !== [...term].length) return null;
+  return `arabic_text.ilike."%${letters.join("%")}%"`;
+}
+
 export async function searchHadithCollections(collections, terms, options = {}) {
   const client = options.client || await getSupabaseClient();
-  const validTerms = [...new Set(terms.map(safeSearchTerm).filter(Boolean))];
+  const validTerms = expandHadithSearchTerms(terms);
   if (!validTerms.length) return { results: [], skippedByCollection: [] };
   const settled = await Promise.all(collections.map(async (collection) => {
     if (options.onProgress) options.onProgress(collection);
-    const filters = validTerms.flatMap((term) => SEARCH_COLUMNS.map((column) => ilikeFilter(column, term)));
+    const filters = validTerms.flatMap((term) => {
+      const arabicFilter = arabicFlexibleFilter(term);
+      return [
+        ...SEARCH_COLUMNS.map((column) => ilikeFilter(column, term)),
+        ...(arabicFilter ? [arabicFilter] : [])
+      ];
+    });
     const { data, error } = await client
       .from("hadiths")
       .select(RECORD_COLUMNS)
@@ -227,7 +234,7 @@ export async function searchHadithCollections(collections, terms, options = {}) 
         skippedCount += 1;
         continue;
       }
-      const scored = scoreHadithRecord(record, terms);
+      const scored = scoreHadithRecord(record, validTerms);
       if (scored) results.push(scored);
     }
     return { results, skippedCount, name: collection.name };

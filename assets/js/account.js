@@ -1,6 +1,7 @@
 import { getSupabaseClient } from "./supabase-client.js";
 
 const BOOKMARK_KEY = "mishyara.bookmarks.v1";
+const PRODUCTION_SITE_URL = "https://mishyara.netlify.app";
 const listeners = new Set();
 let client;
 let initialization;
@@ -174,7 +175,7 @@ export async function initializeAccount() {
         }
       }
     } catch (error) {
-      console.error("Could not initialize Supabase authentication.", error);
+      console.error("Could not initialize account authentication.", error);
       accountState = {
         status: error.status === 503 ? "unconfigured" : "unavailable",
         configured: false,
@@ -190,7 +191,7 @@ export async function initializeAccount() {
 }
 
 function requireClient() {
-  if (!client) throw new Error("Sign-in is not configured. Set the Supabase project values first.");
+  if (!client) throw new Error("Online sign-in is not configured. Contact the site administrator.");
   return client;
 }
 
@@ -199,6 +200,13 @@ export function validateUsername(value) {
   return /^[a-zA-Z0-9_]{3,24}$/.test(username)
     ? username
     : null;
+}
+
+export function getEmailRedirectUrl(currentLocation = globalThis.location) {
+  if (!currentLocation?.origin || ["localhost", "127.0.0.1", "::1"].includes(currentLocation.hostname)) {
+    return PRODUCTION_SITE_URL;
+  }
+  return currentLocation.origin;
 }
 
 export async function signIn(email, password) {
@@ -217,7 +225,7 @@ export async function signUp(email, password, username) {
     password,
     options: {
       data: { username: validUsername },
-      emailRedirectTo: location.origin
+      emailRedirectTo: getEmailRedirectUrl()
     }
   });
   if (error) throw error;

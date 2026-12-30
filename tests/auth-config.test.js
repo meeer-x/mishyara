@@ -17,7 +17,7 @@ afterEach(() => {
   else process.env.SUPABASE_ANON_KEY = savedEnvironment.anonKey;
 });
 
-test("reports an unconfigured Supabase project without exposing credentials", async () => {
+test("reports an unconfigured account service without exposing credentials", async () => {
   delete process.env.SUPABASE_URL;
   delete process.env.SUPABASE_PUBLISHABLE_KEY;
   delete process.env.SUPABASE_ANON_KEY;
@@ -25,10 +25,10 @@ test("reports an unconfigured Supabase project without exposing credentials", as
   const response = await handler(new Request("https://example.test/.netlify/functions/auth-config"));
   assert.equal(response.status, 503);
   assert.match(response.headers.get("cache-control"), /no-store/);
-  assert.equal((await response.json()).error.includes("SUPABASE_URL"), true);
+  assert.match((await response.json()).error, /Contact the site administrator/);
 });
 
-test("returns only the public project URL and configured publishable key", async () => {
+test("returns only the configured account service URL and public key", async () => {
   process.env.SUPABASE_URL = "https://project.supabase.co/path?ignored=yes";
   process.env.SUPABASE_PUBLISHABLE_KEY = "public-key";
   process.env.SUPABASE_ANON_KEY = "legacy-key";

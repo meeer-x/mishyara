@@ -128,7 +128,7 @@ function renderCollections(collections) {
 
 function configureCollectionSelector(collections) {
   const selector = document.querySelector("#hadith-collection-scope");
-  selector.innerHTML = '<option value="all">All six (searches Supabase)</option>' + collections.map((collection) =>
+  selector.innerHTML = '<option value="all">All Hadith collections</option>' + collections.map((collection) =>
     `<option value="${escapeHtml(collection.id)}">${escapeHtml(collection.name)} only</option>`
   ).join("");
 }
@@ -171,7 +171,7 @@ async function loadMetadata() {
     renderCollections(hadithCollections);
     configureCollectionSelector(hadithCollections);
   } catch (error) {
-    console.error("Could not load Supabase Hadith collections.", error);
+    console.error("Could not load Hadith collections.", error);
     document.querySelector("#hadith-collections").innerHTML = `<p class="api-message error-message">Hadith database unavailable: ${escapeHtml(error.message || "Try refreshing the page.")}</p>`;
     document.querySelector("#hadith-collection-scope").innerHTML = '<option value="all">Hadith database unavailable</option>';
   }
@@ -363,7 +363,7 @@ function parseHadithReference(query) {
 
 async function renderHadithReference(reference) {
   const results = document.querySelector("#evidence-results");
-  results.innerHTML = '<div class="loading-panel"><span class="spinner"></span><span>Checking this reference against Supabase…</span></div>';
+  results.innerHTML = '<div class="loading-panel"><span class="spinner"></span><span>Checking this reference against the Hadith collection…</span></div>';
   try {
     const records = await findHadithReference(reference.collection, reference.referenceNumber);
     renderEvidence(reference.label, {
@@ -514,7 +514,7 @@ function drawEvidenceResults() {
     ? `Reference checked against ${escapeHtml(directHadith.collection.name)} source numbering. Numbering can vary by edition.`
     : latestEvidence.directQuran
       ? "The Surah and verse were checked against the selected Quran source editions."
-      : `Search terms: ${terms.map(escapeHtml).join(", ") || "none"}. Quran matches are source-checked translation text; Hadith matches are keyword matches in the selected Supabase collections. Neither search is a ruling or scholarly interpretation.`;
+      : `Search terms: ${terms.map(escapeHtml).join(", ") || "none"}. Quran matches are source-checked translation text; Hadith matches are keyword matches in the selected collections. Neither search is a ruling or scholarly interpretation.`;
   const heading = `<div class="results-heading"><p class="eyebrow"><span></span> RELEVANT ISLAMIC EVIDENCE</p><h2>${headingText}</h2><p>${headingDetail}</p></div>`;
   const cards = activeEvidenceFilter === "hadith" || !quranSearched ? "" : evidence.map((ayah) => `
     <article class="ayah-card evidence-card">
@@ -571,7 +571,7 @@ function renderAccountPanel() {
     return;
   }
   if (!state.configured) {
-    panel.innerHTML = `<div class="account-panel"><span class="card-index">ACCOUNT SYNC UNAVAILABLE</span><h2>Saved references still work on this device.</h2><p>${escapeHtml(state.error || "Supabase authentication is not configured.")}</p><p>Configure the Supabase project and saved-reference table to enable sign-in and cloud sync.</p></div>`;
+    panel.innerHTML = `<div class="account-panel"><span class="card-index">ACCOUNT SYNC UNAVAILABLE</span><h2>Saved references still work on this device.</h2><p>${escapeHtml(state.error || "Account services are not configured.")}</p><p>Online sign-in and saved-reference sync are currently unavailable.</p></div>`;
     return;
   }
   if (state.recovery) {
@@ -584,7 +584,7 @@ function renderAccountPanel() {
   }
 
   if (accountMode === "reset") {
-    panel.innerHTML = `<div class="account-panel"><span class="card-index">ACCOUNT ACCESS</span><h2>Reset your password.</h2><p>Enter your email and Supabase will send a recovery link if the account is registered.</p>${notice}<form id="account-auth-form" class="account-form"><label>Email<input name="email" type="email" autocomplete="email" required></label><div class="account-actions"><button class="button button-light" type="submit">Send recovery link</button><button class="button button-outline" type="button" data-account-mode="signin">Back to sign in</button></div></form></div>`;
+    panel.innerHTML = `<div class="account-panel"><span class="card-index">ACCOUNT ACCESS</span><h2>Reset your password.</h2><p>Enter your email and we’ll send a recovery link if the account is registered.</p>${notice}<form id="account-auth-form" class="account-form"><label>Email<input name="email" type="email" autocomplete="email" required></label><div class="account-actions"><button class="button button-light" type="submit">Send recovery link</button><button class="button button-outline" type="button" data-account-mode="signin">Back to sign in</button></div></form></div>`;
     return;
   }
 
@@ -615,7 +615,7 @@ function renderBookmarks() {
   const state = getAccountState();
   if (note) {
     note.textContent = state.user
-      ? "Saved references sync to your Supabase account. This device keeps a local copy for offline access."
+      ? "Saved references sync to your account. This device keeps a local copy for offline access."
       : state.configured
         ? "You are signed out. Saved references stay on this device until you sign in and sync them."
         : "Account sync is not configured yet. Saved references remain on this device.";
@@ -718,6 +718,14 @@ document.querySelectorAll("[data-question-form]").forEach((form) => {
     else showPage("ask");
     submitQuestion(question);
   });
+  const textarea = form.querySelector("textarea[name='question']");
+  if (textarea) {
+    textarea.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
+      event.preventDefault();
+      form.requestSubmit();
+    });
+  }
 });
 
 document.addEventListener("click", async (event) => {
